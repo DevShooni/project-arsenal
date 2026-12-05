@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "generator": "build_tests_index.py",
+  "note": "Standing findings, tracked separately from tests and linked both ways: each finding names the tests that established or reinforced it, and each test row can be filtered by the findings it supports. Seeded ONLY from statements explicitly in ARSENAL.md or a design doc; candidates that could not be verified to that standard are listed under candidates_not_seeded, not asserted here.",
+  "findings": [
+    {
+      "id": "F-01",
+      "source": {
+        "file": "arsenal/tailored/argus/argus_full.md",
+        "section": "ARGUS decomposition (F-mistiming); also ARSENAL.md, Test #70 section"
+      },
+      "statement": "Kelly is systematically wrong-footed on F \u2014 it turns F on in the months F loses and off in the months F wins. Trailing-126d-mean sizing turns ON after F has done well and OFF after badly, and F's return mean-reverts at monthly scale, so the allocator structurally buys after strength and sells after weakness on a signal where that is backwards. The same failure will hit ANY mean-reverting sleeve sized off its own trailing performance.",
+      "status": "standing",
+      "tests": [
+        "T070"
+      ],
+      "title": "Performance-based sizing mistimes mean-reverting sleeves"
+    },
+    {
+      "id": "F-02",
+      "source": {
+        "file": "arsenal/tailored/argus/argus_full.md",
+        "section": "V sleeve: the only taken trade 'was the ONLY one taken in A0, and it is a warm-up trade'; mechanism in arsenal/design/tailored_algo.md"
+      },
+      "statement": "V's Kelly fraction went to zero off a trailing-126d mean built from a single warm-up trade \u2014 the only V trade ever taken. Shrinkage (0.677) scales the estimate but adds no information. A per-sleeve history bar must scale with trade frequency: a monthly sleeve needs far longer than 126 days to estimate from.",
+      "status": "standing",
+      "tests": [
+        "T070"
+      ],
+      "title": "A trailing-mean Kelly fraction estimated from too few trades is noise"
+    },
+    {
+      "id": "F-03",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Test #87 section (C10 caveat); interpretation rule pre-committed in arsenal/design/positive_control.md \u00a75 (amended 2026-11-29: \u00a75.3 compound row, \u00a75.4 block-shuffle placebo)"
+      },
+      "statement": "A monthly-rebalanced, always-invested system with overlapping multi-month holds has its entire eventual P&L riding on positions open at the same time \u2014 by construction. Literal C10 (summing each open trade's full net P&L on the episode date) lands at 85-99% for this design class even when P&L is spread across months and quarters.",
+      "status": "standing",
+      "tests": [
+        "T087",
+        "T070"
+      ],
+      "title": "Episode share is structurally near-100% for always-invested multi-month-hold systems"
+    },
+    {
+      "id": "F-04",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "B hunt 12 (max-hold), B hunt 25 heading ('the cap costs return and barely dents concentration'), test #72 section"
+      },
+      "statement": "Concentration failure is structural to the selection. Neither a 20-day max-hold nor a 30% take-profit cap fixed it \u2014 the cap costs return and barely dents concentration \u2014 and removing the fear sleeve made top-5 concentration worse (73.94% vs 54.67%), because fear's many small trades were diluting the top-5 share. An exit rule cannot fix concentration that lives in selection.",
+      "status": "standing",
+      "tests": [
+        "B-12",
+        "B-23",
+        "B-25"
+      ],
+      "title": "Concentration lives in selection, not holding period"
+    },
+    {
+      "id": "F-05",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Ground-zero test 2 section ('lower-volatility way to go nowhere'); B hunt 5 section"
+      },
+      "statement": "Risk control alone is a lower-volatility way to go nowhere. The no-signal control (+4.69% pooled, 21t) and the defensive minimum-variance portfolio (Gate B 3/8, Sharpe 0.14) both confirm it: sizing, vol-targeting and drawdown rules shape risk, they do not manufacture return.",
+      "status": "standing",
+      "tests": [
+        "GZ-02",
+        "B-05"
+      ],
+      "title": "Risk control alone is not an edge"
+    },
+    {
+      "id": "F-06",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Admitted weapons (withdrawals) + Round 14 section; critique assessment"
+      },
+      "statement": "This is the fifth lead killed the same way (HMM round 1\u21922, 4h mean reversion round 2\u21923, AMZN round 4\u21925, GBPUSD round 9\u219210, now NATGAS round 13\u219214). The 5-for-5 second-window 'sign flips' are better explained as small-sample noise than regime changes. A single-window admission is not paper-ready.",
+      "status": "standing",
+      "tests": [
+        "R01-01",
+        "R02-04",
+        "R04-01",
+        "R09-01",
+        "R13-01",
+        "R03-01",
+        "R05-01",
+        "R10-01",
+        "R14-01"
+      ],
+      "title": "Second-window validation has killed all five single-window admissions"
+    },
+    {
+      "id": "F-07",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Ground-zero test 4 v5 (test #71) section"
+      },
+      "statement": "Every tail-management variant makes pooled return worse: v2 +27.59% \u2192 v3 \u22123.90% \u2192 v4 \u221233.05% \u2192 v5 \u221232.96%. Hedging saved Mar-2020 but Apr-2020 flipped from v2's best trade to v5's worst; the loss cap traded one catastrophe for a steady bleed.",
+      "status": "standing",
+      "tests": [
+        "GZ-04v2",
+        "GZ-04v3",
+        "GZ-04v4",
+        "GZ-04v5"
+      ],
+      "title": "Tail-management variants make pooled return worse"
+    },
+    {
+      "id": "F-08",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Test #87 section (carry leg); B hunt 27 (test #78) section"
+      },
+      "statement": "The premium exists, spot noise eats half of it, and the mean per-trade net cannot be separated from zero. At breadth the #78 finding reproduces: carry +$529.49, spot \u2212$264.51, net +$231.90 (87a).",
+      "status": "standing",
+      "tests": [
+        "B-27",
+        "T087"
+      ],
+      "title": "FX carry exists but spot noise eats it"
+    },
+    {
+      "id": "F-09",
+      "note": "Family membership follows the section's forward tests of buying after a fall (oversold bounce, loser reversal, deep-below-trend, oversold 4h); confirm the fourth member against the B hunt 17 section if it matters.",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "B hunt 17 section"
+      },
+      "statement": "The round-12 qualifiers are now 0-for-3 and the 'price fell a lot' family is 0-for-4 as a tradeable portfolio on Framework B; all three qualifiers were falling-window artefacts of the same choppy May\u2013Aug 2024 window.",
+      "status": "standing",
+      "tests": [
+        "B-02",
+        "B-03",
+        "B-16",
+        "B-17"
+      ],
+      "title": "\"Price fell a lot\" family is 0-for-4 on Framework B"
+    },
+    {
+      "id": "F-10",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Round 4 / Round 5 / B hunt 20 / Round 15 sections"
+      },
+      "statement": "Funding carry falsified as a working weapon, 0-for-3 structures: carry (threshold never fired at +50%; at +30% the collected funding barely covers one leg of costs), funding-flip forward test (a flip is a sign change of a tiny number \u2014 noise crossings), extreme fade (the crowd is usually right for another 24h).",
+      "status": "standing",
+      "tests": [
+        "R04-02",
+        "R05-02",
+        "B-20",
+        "R15-01"
+      ],
+      "title": "Funding carry is 0-for-3 structures"
+    },
+    {
+      "id": "F-11",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Round 12 lesson"
+      },
+      "statement": "Selection, like universe size, holding period, direction, and signal family before it, is a framework choice that cannot create an edge where the underlying price moves carry none.",
+      "status": "standing",
+      "tests": [
+        "R12-01"
+      ],
+      "title": "Selection cannot create an edge"
+    },
+    {
+      "id": "F-12",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Positive Control \u2014 Variant B section (denominator note)"
+      },
+      "statement": "When pooled net is near zero, every ratio-based concentration measure explodes and becomes uninterpretable: Control B's pooled net was +$104, so its episode share read 2,397%, its largest month 2,076%, its largest asset class 1,121% \u2014 and the with/without window-end shares disagreed because the denominator changed (+$104 vs \u2212$752), not the clustering. The ruler has no denominator guard; shares need one (e.g. against gross P&L or capital) before they can be read on a near-zero total.",
+      "status": "standing",
+      "tests": [
+        "CTRL-B"
+      ],
+      "title": "Ratio-based concentration measures need a denominator guard"
+    },
+    {
+      "id": "F-13",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Positive Control \u2014 Variant B section (window-end note)"
+      },
+      "statement": "When the edge is near zero, the pooled return's sign flips on the window-end convention: Control B is +1.04% with its 25 forced window-end closes (+$856.43) and \u22127.52% without them \u2014 check 1 passes only because of the final forced close. The window-end convention is a measurement choice with a verdict-sized effect on a flat strategy, and it must be reported both ways.",
+      "status": "standing",
+      "tests": [
+        "CTRL-B"
+      ],
+      "title": "Window-end convention flips the sign of a near-zero pooled return"
+    },
+    {
+      "id": "F-14",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Positive Control \u2014 Variant A section (cost note)"
+      },
+      "statement": "Cost basis is outcome-determinative for 1-month-hold constructions: Control A1 passes 9/9 at modern flat 0.05% costs (+170.80%, t 6.71) and fails 5/9 at period-correct Hurst costs (\u221238.11%, t \u22121.95). The mechanism is the monthly roll \u2014 11,146 rolls at ~0.33% mean round-trip is about $13,416 of costs on $10k capital. A flat-cost pass on a 1985\u20132009 window is a counterfactual, not a verdict; the flat line is a cost diagnostic, and a 1-month-hold construction's verdict can be decided by the cost basis alone.",
+      "status": "standing",
+      "tests": [
+        "CTRL-A"
+      ],
+      "title": "Cost basis decides 1-month-hold verdicts"
+    },
+    {
+      "id": "F-15",
+      "source": {
+        "file": "ARSENAL.md",
+        "section": "Positive Control \u2014 Variant A section (C10 note)"
+      },
+      "statement": "Literal C10 fires alone on the hold-until-flip archetype: Control A2 passes every gate check except literal C10 (episode 0.3080 on a single 44-trade cross-market episode, 2001-01-01) while its (b)/(c) shares sit below the block-shuffle anchor median \u2014 the archetype's own persistence produces more lumpiness than the real run \u2014 and the live SG Trend index is as lumpy or lumpier (month 0.1197, quarter 0.2741 vs A2's 0.1059/0.1291). A single-episode concentration check can fail a real, timed premium; that row licenses a ruler review of C10, not a re-score of any test. Caveat for the review: A2's largest asset-class share is Commodities 62.85% vs the 50% bar, so the P&L is commodity-carried even though all four classes are positive.",
+      "status": "standing",
+      "tests": [
+        "CTRL-A"
+      ],
+      "title": "Literal C10 can fail a real timed premium alone"
+    },
+    {
+      "id": "F-16",
+      "source": {
+        "file": "arsenal/design/ruler_c10_review.md",
+        "section": "\u00a72.3 The discriminator + \u00a75 what-if"
+      },
+      "statement": "No threshold on literal C10 separates a real timed premium from genuine clustering: Control A2's episode share (0.3080) is LARGER than B-22's (0.2981), while B-22's month/quarter close shares (56.6%/68.3%) show real clustering and A2's (10.6%/12.9%) show spread closes \u2014 so any bar that passes A2 also passes B-22, and a bar raise would have flipped B-22 (whose only failing check was C10) to 9/9. The binding concentration check is therefore the month/quarter close shares (\u226425%/\u226440%, ex window-end forced closes) with the F-12 denominator guard and a marginal-exceedance adjudication (\u22645pp over the bar within the guarded block-shuffle anchor does not fail); literal C10 stays a reported diagnostic only. Adopted 2026-11-29 (Ruler v2 revision, design/ruler_c10_review.md), future tests only \u2014 no past verdict changes, no re-scores; A2 still fails overall on the asset-class bar (62.85%), so the revision manufactures no pass.",
+      "status": "standing",
+      "tests": [
+        "CTRL-A"
+      ],
+      "title": "Literal C10 cannot separate a real premium from real clustering"
+    },
+    {
+      "id": "F-17",
+      "source": {
+        "file": "arsenal/test86/text_edge_86.md",
+        "section": "placebo + stratified recognizability"
+      },
+      "statement": "First test to pass the gate 9/9 and be voided by its own placebo: the LLM leg's pooled OOS passes every binding check (+55.45%, t = 2.71) but the time-shuffle placebo banks +28.53% (51.5% of true, bar 50%) and reaches t >= 2.0 in 27.0% of permutations (bar 5%) \u2014 the shuffle keeps the long bias (82% of signals long) and real entry dates, so it earns market direction alone. The stratified recognizability check survives both cuts (primary remainder excess 33.73% vs full 26.92%; secondary 27.96%), proving the excess is not recall-driven, but the \u00a76.3 void rule as written has no excess escape clause, so the verdict stands as VOID. Open design question, not decided: whether a surviving stratified excess should override a placebo void. The informational lens stays closed (0-for-4 structures); #86 is VOID \u2014 placebo, not a fifth structure fail and not a pass. The tell that the edge is market-direction carry, not filing sentiment: the identical rule loses -14.11% (t = -0.82) in the 2020\u20132022-04 initial-history window \u2014 it wins when the market rises, loses when it doesn't.",
+      "status": "standing",
+      "tests": [
+        "T086"
+      ],
+      "title": "A 9/9 gate pass can still be voided by its own placebo"
+    },
+    {
+      "id": "F-18",
+      "source": {
+        "file": "arsenal/factor_breadth/data_verification_log.md",
+        "section": "entry-filter corrections"
+      },
+      "statement": "Yahoo closes are split-adjusted, so market cap computed as close x shares outstanding is wrong by the cumulative split factor \u2014 NVDA: 40x, a $10B company read as $262M. The entry filter must use the actual traded price (close x cumulative split factor from the splits file). Any test that filters or weights by market cap from Yahoo closes without this correction silently misclassifies every split name. Found and fixed pre-signal in #88.",
+      "status": "standing",
+      "tests": [
+        "T088"
+      ],
+      "title": "Split-adjusted closes silently corrupt market-cap filters"
+    },
+    {
+      "id": "F-19",
+      "source": {
+        "file": "arsenal/factor_breadth/data_verification_log.md",
+        "section": "entry-filter corrections"
+      },
+      "statement": "SEC ticker files give the CURRENT CIK, not the CIK a name filed under in the test window: 39 names in #88 re-resolved to their 2010 CIK via EDGAR full-text search (e.g. Google 1288776 \u2192 Alphabet 1652044), with facts merged across both CIKs. Historical EDGAR work keyed by ticker-derived CIK silently attaches the wrong entity's facts (or none) for renamed, spun-off, or acquired names.",
+      "status": "standing",
+      "tests": [
+        "T088"
+      ],
+      "title": "Ticker files give the current CIK, not the window CIK"
+    },
+    {
+      "id": "F-20",
+      "source": {
+        "file": "arsenal/portfolio_test89/results/report.md",
+        "section": "contributor bar \u00a77"
+      },
+      "statement": "The contributor bar's first use draws a clean line: the vol sleeve IS a contributor (correlation to the book 0.9702; flipping its signs destroys the book's t \u2014 real 2.31 vs flipped p95 1.77, flipped median 0.07) while the trend sleeve is NOT (correlation 0.0607; real 2.31 vs flipped p95 2.60, median 2.28 \u2014 flipping trend trades barely moves the t). Removing the trend sleeve RAISES the book's t (2.31 \u2192 2.32). A contributor earns nothing on its own \u2014 portfolio-only deployment, never alone. First labelled CONTRIBUTOR in the arsenal: the #89 vol sleeve.",
+      "status": "standing",
+      "tests": [
+        "T089"
+      ],
+      "title": "The contributor bar's first use: vol contributes, trend does not"
+    },
+    {
+      "id": "F-21",
+      "source": {
+        "file": "arsenal/portfolio_test89/results/report.md",
+        "section": "verdict + guardrail answer"
+      },
+      "statement": "The rescue hypothesis is ruled out in the strong form: the two best-verified premiums combined (MOP trend + defined-risk put-write, one $10k book, 2015\u20132024) still fail 6/8 on the same things that killed the legs alone \u2014 the 2022 drawdown (-30.30%) and 2022 concentration (month 35.49%, quarter 55.91%) survive pooling intact, and A2's construction has no edge in this window (trend sleeve +1.42%, t = 0.208, entire gain from window-end force-closes; ex-window-end it loses) \u2014 the MOP premium does not reproduce in a second fresh window after Control B. Any future portfolio on these two sleeves would be a vol-premium book with a trend passenger.",
+      "status": "standing",
+      "tests": [
+        "T089"
+      ],
+      "title": "The portfolio did not rescue the legs; the trend premium did not reproduce"
+    },
+    {
+      "id": "F-22",
+      "source": {
+        "file": "arsenal/rescoring/gz02/rescore_gz02.md",
+        "section": "verdicts + reading"
+      },
+      "statement": "Gate R and Gate C are non-vacuous on first use: the no-signal control (GZ-02, n = 21) fails both \u2014 Gate R 5/10, Gate C 4/10, fragility F = 0 (all six variations fail). The control's passes are market-direction artefacts (pooled +4.69% is one bull fold minus two losing folds); the failures are structural (one 8-month episode is 145.48% of the pooled total; top-5 gross is 2.2x pooled gross; t = 0.77). The re-scoring queue is closed. Edge case worth knowing: the \u00a72.2 denominator guard does not bind on the pct-points reading (115.42 vs the 5-point floor) but in dollars the sum-of-fold-nets is $499.93 \u2014 $0.07 under the $500 floor.",
+      "status": "standing",
+      "tests": [
+        "GZ-02"
+      ],
+      "title": "Gates R and C are non-vacuous: the no-signal control fails both"
+    },
+    {
+      "id": "F-23",
+      "source": {
+        "file": "arsenal/pead_test90/results/report.md",
+        "section": "verdict + interpretation"
+      },
+      "statement": "Second test voided by its own placebo after passing most of the gate (#86 was the first): PEAD scores 7/9 but the surprise-shuffle placebo banks +17.40% (61% of the true +28.50%) and reaches t >= 2.0 in 11.5% of permutations \u2014 both triggers fire. The mechanism is event-direction carry in price form: the traded earnings events drift up on average (mean +1.44% if long, -0.65% if short), so the long leg rides the event set's drift and the shuffle preserves it; the surprise ranking helps both legs only modestly (longs +1.74% vs +1.44% all-long). A redesign would have to separate ranking from drift (market-neutral construction or an unconfounded surprise measure) \u2014 a new pre-registration, not a re-run. Per \u00a77.5 a void is neither pass nor fail, so PEAD is NOT closed as a lens by this run.",
+      "status": "standing",
+      "tests": [
+        "T090"
+      ],
+      "title": "A second void by placebo: PEAD's return is the event set's drift"
+    },
+    {
+      "id": "F-24",
+      "source": {
+        "file": "arsenal/pead_test91/results/report.md",
+        "section": "verdict + interpretation"
+      },
+      "statement": "PEAD closes as a lens: with the drift confound removed by cross-sectional demeaning, the surprise ranking carries no tradeable 20-day drift \u2014 t = 0.51, +8.90% pooled return that is one quarter's P&L (Q4 2021 is 106.52% of the pooled total), drawdown -21.40%, gate 5/9, fragility F = 0. The demeaning worked as a control (placebo median went from +17.40% in #90 to -1.85%; the pooled return fell from +28.50% to +8.90% as the drift came out), which makes the negative sharper: with the confound removed there is no edge left. The ranking separates the legs by only 0.61pp against a 1.30% mean drift.",
+      "status": "standing",
+      "tests": [
+        "T091"
+      ],
+      "title": "PEAD closes: no edge left once the drift is removed"
+    },
+    {
+      "id": "F-25",
+      "source": {
+        "file": "arsenal/pairs_test92/results/report.md",
+        "section": "placebo + interpretation"
+      },
+      "statement": "Third placebo void (#86, #90) \u2014 and the sharpest: pairs at breadth loses -2.87% while the identical machinery on randomly paired names makes +0.66% (median) and on random entries +3.03% \u2014 in-sample cointegration selects pairs that mean-revert LESS out-of-sample than random pairs. The screen is anti-informative at this construction, not merely uninformative. 79% of trades exit on max-hold, the same exit signature as the single pairs. A void licenses no NULL, so pairs is NOT closed as a lens by this run; a redesign would have to change the screen (persistence, half-life filter), as a new pre-registration.",
+      "status": "standing",
+      "tests": [
+        "T092"
+      ],
+      "title": "Third placebo void: the cointegration screen is anti-informative"
+    },
+    {
+      "id": "F-26",
+      "source": {
+        "file": "arsenal/turn_of_month_test93/results/report.md",
+        "section": "placebo + interpretation"
+      },
+      "statement": "Fourth placebo void (#86, #90, #92): turn-of-month passes all 8 binding checks (+102.00%, t = 2.43, blocks 9/9, concentration all pass) but the placebo voids it on V-3 \u2014 random 4-day holds clear t >= 2.0 in 13.0% of permutations (bar 5%) because SPY drifts up +1,245.63% over 31 years, so random long-only books have expected t ~= 1.5 on drift alone. The test cannot separate 'the turn of the month is special' from 'any 4 days in a rising market do well'. Even absent the void it would have been a fragile pass (F = 1; the 0.321% gross edge flips under 0.30% costs). Calendar is NOT closed; the open thread is a drift-neutral redesign (long TOM / short rest-of-month), not a re-run.",
+      "status": "standing",
+      "tests": [
+        "T093"
+      ],
+      "title": "Fourth placebo void: calendar timing is market drift in costume"
+    },
+    {
+      "id": "F-27",
+      "source": {
+        "file": "arsenal/vol_book_test94/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "Test #94 died on its own risk system: a 'block ALL new entries until equity recovers to within -5% of peak' stand-down triggered 2016-01-08, the book's drawdown troughed at -14.37% on 2016-02-11, and with no new entries allowed and no open positions left, equity froze at -11.86% of peak and the recovery line could never be reached \u2014 639 cells skipped (576 OOS), 0 OOS trades, gate not computable. The first 10% drawdown is a lockout, not a pause. This is a design lesson, not a code bug: any stand-down that blocks all income needs a release valve (e.g. a time-based release) written into the pre-registration. The vol-premium guardrail is unanswered by this run.",
+      "status": "standing",
+      "tests": [
+        "T094"
+      ],
+      "title": "A stand-down with no release valve is a lockout, not a pause"
+    },
+    {
+      "id": "F-28",
+      "source": {
+        "file": "arsenal/vol_book_v2_test95/results/report.md",
+        "section": "placebo + interpretation"
+      },
+      "statement": "Vol book v2 (#95) is the fifth test voided by its own placebo (#86, #90, #92, #93): the risk-system shuffle returns a median +28.45% (87.5% of the true +32.53%) and clears t >= 2.0 in 9.5% of permutations, and random skips reproduce the drawdown too (median placebo DD -35.40% vs real -37.12%). The stand-down/vol-targeting timing adds nothing over random skip/halve months \u2014 the return is premium-plus-calendar, not engineering. The release valve fixed #94's deadlock (7 episodes, 6 released via time) but not the book: absent the void the gate fails on the exact dimensions the book was engineered to fix (DD, concentration, t). A third attempt at this construction would need a different mechanism, not a different valve.",
+      "status": "standing",
+      "tests": [
+        "T095"
+      ],
+      "title": "Fifth placebo void: the risk system's timing adds nothing"
+    },
+    {
+      "id": "F-29",
+      "source": {
+        "file": "arsenal/turn_of_month_neutral_test96/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "Drift-neutral turn-of-month (#96) closes calendar as a lens: with the drift removed by construction (long TOM + short rest-of-month at duration-matched notional), the timing edge is +0.148%/pair, t = 1.22, loses to random timing (seed-42 +71.17% vs real +55.73%), and carries a -19.82% drawdown \u2014 powered NULL 6/9. The placebo is clean (median -6.80%, t >= 2.0 in 1.0% of perms vs #93's 13.0%), so the NULL is licensed. #93's +102%/t=2.43 was market drift: the long leg alone reproduces #93's +$10,199.93; the short leg takes back $4,626.92 as the price of removing the drift. The drift-neutral version is the strongest form of the claim, and it fails powered.",
+      "status": "standing",
+      "tests": [
+        "T096"
+      ],
+      "title": "Calendar closes: the TOM edge was market drift"
+    },
+    {
+      "id": "F-30",
+      "source": {
+        "file": "arsenal/pairs_redesign_test97/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "The pairs redesign (#97) closes pairs as a lens: the persistence + half-life screen \u2014 the redesign #92's report named \u2014 turns the return positive (+30.49% vs #92's -2.87%) but the edge is statistically indistinguishable from zero (t = 1.18, CI includes zero) and from a random pairing (A1 +31.07% vs real +30.49%), so the NULL (8/9, only t fails) is licensed. Persistence is the binding screen (2,304 agreement survivors -> 24 both-halves, 1.0%), while the half-life filter removes nothing (99.3% pass the 2\u201320-bar band; 0 of the 24 persistent pairs fail it) and max-hold exits stay at 79%, identical to #92 \u2014 the spread still rarely reverts to z = 0 inside 20 bars. The return rides on three pair-blocks (80% of pooled), two of them single-pair blocks with the full $10,000 on one pair: pair-level concentration created by the $10,000/N_formed sizing when the screen admits 1\u20132 pairs, invisible to trade-level HHI.",
+      "status": "standing",
+      "tests": [
+        "T097"
+      ],
+      "title": "Pairs closes: the strongest screen still fails"
+    },
+    {
+      "id": "F-31",
+      "source": {
+        "file": "arsenal/vol_book_v3_test98/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "Iron condors (#98) close the vol-book track for the put-write family at this density: the two-sided expression loses -16.21%, t = -1.57, on 538 powered trades. The offset was real (put/call monthly corr -0.43; failure months shrank 56-59%) but the call leg alone is -28.69%, t = -3.89, significantly negative EV \u2014 short-call premium is overwhelmed by upward drift in a bull market. Combined with #94 (degenerate) and #95 (void), the book track closes for this family; the term-structure expression (short front / long back) remains the untested candidate since it does not short upside. The put leg alone at half size is +12.47% (t = 1.29), consistent with #84's put economics \u2014 nothing here impeaches the put premium, only its two-sided expression.",
+      "status": "standing",
+      "tests": [
+        "T098"
+      ],
+      "title": "Vol book closes for the put-write family at this density"
+    },
+    {
+      "id": "F-32",
+      "source": {
+        "file": "arsenal/term_structure_vol_test99/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "Term-structure vol (#99) closes the vol thread: diagonal put calendars lose -0.20%, t = -0.06, on 352 powered trades. The term structure is flat at entry (slope -0.0012) \u2014 there is no front/back IV differential to harvest, and the back leg costs more than the front earns (avg back debit $371.97 vs avg front credit $231.82). The front leg alone is +19.04% (t = 2.67), consistent with #84's put premium; the back leg alone is -19.25% (t = -4.28). Combined with #94 (degenerate), #95 (void), and #98 (negative-EV call leg), the premium is real but unbankable in every expression tried. The placebo is genuine this time (back-tenor shuffle rebuilds legs from snapshots; median -2.71%, t >= 2.0 in 0.0% of perms) \u2014 the #98 vacuous-readout disclosure is fixed by construction, and the method is the template for any future pairing placebo.",
+      "status": "standing",
+      "tests": [
+        "T099"
+      ],
+      "title": "Vol thread closes: the premium is real but unbankable"
+    },
+    {
+      "id": "F-33",
+      "source": {
+        "file": "arsenal/index_reconstitution_test100/results/report.md",
+        "section": "interpretation"
+      },
+      "statement": "Index reconstitution (#100) is the first gate pass in the arsenal not voided by its own placebo: +29.01%, t = 2.07, 366 trades, 9/9, placebo median +4.26% vs real +29.01% and t >= 2.0 in 4.5% of perms (bar 5%) \u2014 narrow, but all three void triggers false. It is FRAGILE (F = 1): 0.30% costs flip it to 8/9 (t = 1.42). The pass is carried by the short side (deletions +16.11%, t = 2.32) while long additions alone fail 7/9 (t = 1.06); it is back-loaded (B9 = 55.3% of pooled) and borrow was assumed, not verified. NOT admitted \u2014 it earns Protocol L second-window validation. The announcement\u2192effective drift is not fully priced in by the time a trader can act, and it is not just market drift \u2014 but only just, and only on the short side.",
+      "status": "standing",
+      "tests": [
+        "T100"
+      ],
+      "title": "First pass not voided by placebo: index reconstitution, fragile"
+    },
+    {
+      "id": "F-34",
+      "source": {
+        "file": "arsenal/index_reconstitution_test100/validation/results/validation_report.md",
+        "section": "verdict"
+      },
+      "statement": "Protocol L validation of #100 withdraws the sixth single-window admission in arsenal history (F-06 now 0-for-6): the index-reconstitution pass fails on two independent grounds \u2014 a sign flip in W1 (2010\u20132015, -0.80%, mean gross -0.05%/trade vs pooled +0.84%) and placebo voids in all three sub-windows (W1 on all three triggers; W2 and W3 on V-3 at 6.5% vs the 5% bar). Pooled Gate C passes and the trio passes in 2 of 3 windows, and the reproduction is exact \u2014 the failure is the long horizon, not the bookkeeping. The back-loaded shape is confirmed: the edge, if it exists, lives in 2021\u20132026 and does not generalise across the window. Borrow check: only 15 of 104 short trades VERIFIED (14.4% by count, 1.05% by short-leg P&L) \u2014 historical borrowability is unverifiable from free sources, a standing constraint on any short-leg claim. The index-reconstitution drift lens (this construction) is closed.",
+      "status": "standing",
+      "tests": [
+        "T100"
+      ],
+      "title": "Sixth admission withdrawn on validation: the edge lives only in 2021-2026"
+    },
+    {
+      "id": "F-35",
+      "source": {
+        "file": "arsenal/news_gdelt_test101/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "News sentiment on GDELT (test #101) fails powered NULL, 2/9, t = -0.21, 496 OOS trades: aggregate news-flow tone (mean AvgTone, trailing-60 rank, 3-day hold, SPY) returns -0.83% with a clean placebo, licensing the NULL. The rank construction removed the long-bias channel that voided #86, and the OOS window spans four regimes \u2014 yet the pooled return is negative and the algo loses to seed-42 random direction. Per-ticker attribution from GKG organisation fields was shown not determinable pre-signal, so this is the market-level construction only. The informational lens now stands at 0-for-2 powered fails (#85 dictionary, #101 GDELT) with one void (#86 LLM) and no live leg left.",
+      "status": "standing",
+      "tests": [
+        "T101"
+      ],
+      "title": "GDELT leg closes: aggregate news tone has no tradeable edge"
+    },
+    {
+      "id": "F-36",
+      "source": {
+        "file": "arsenal/ml_fundamentals_test102/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Supervised ML on fundamentals (test #102) fails powered NULL, 4/9, t = -0.01, 7,084 trades: the GBM ranker returns +2.93% with a clean placebo, licensing the NULL. Its random twin is nearly as good (seed-42 +1.70%, 5-seed median -15.79%), and the hand-built quality-only ROE sort on the same stack beats it decisively (+39.04%, t = 1.84, 6/9) \u2014 ML adds nothing over hand-built quality, and the nonlinear interactions the test was built to detect are not there at this power. The long leg ranks well (+273.93%, t 6.08) but the dollar-neutral short leg gives it all back. Complexity is not the missing ingredient on this evidence; the valuation family was never tested (shares cut under D-4).",
+      "status": "standing",
+      "tests": [
+        "T102"
+      ],
+      "title": "ML on fundamentals closes: complexity is not the missing ingredient"
+    },
+    {
+      "id": "F-37",
+      "source": {
+        "file": "arsenal/valuation_pershare_test104/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Valuation via per-share features (test #104) fails powered NULL, 7/9, t = 0.21, 11,662 trades: the GBM ranker on earnings yield (TTM diluted EPS / price, no shares) returns +2.40% with a clean placebo, licensing the NULL. Its random twin is beaten outright by two of five seeds (+9.69%, +13.51%), and the hand-built earnings-yield sort on the same stack beats it decisively (+21.45%, t = 1.42, 7/9) \u2014 ML adds nothing over hand-built value, the second time in a row. The long leg ranks well (+225.39%, t 7.27) but the dollar-neutral short leg gives it all back (-79.07%). The per-share route solved the D-4 shares problem and still found no edge; the valuation family closes as run, and ML-on-fundamentals now stands 0-for-2 (#102, #104).",
+      "status": "standing",
+      "tests": [
+        "T104"
+      ],
+      "title": "Valuation closes as run: ML adds nothing over hand-built value, second time"
+    },
+    {
+      "id": "F-38",
+      "source": {
+        "file": "arsenal/chart_patterns_test106/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Mechanical chart patterns (test #106) fail powered NULL, 4/9, t = -1.80, 1,988 trades: the pooled book loses -70.61% with a clean placebo (median -4.56%, t >= 2.0 in 0.0%), licensing the NULL. The short leg is the story (-134.04%, t = -4.76) \\u2014 shorting textbook reversal patterns into a 17-year bull market loses systematically \\u2014 while the long leg's return (+63.44%, t 2.34) is drift, not timing: random long holds earn +172.88%. No pattern hides inside: double bottom is the best at 7/9 (+56.74%, t 2.27) yet fails its own random twin (+90.25%) and its drawdown bar; inverse H&S 7/9 fails concentration (one month 84.6%); head & shoulders 2/9 and double top 3/9 (-125.98%, t -4.69). The chart-pattern lens closes as run \\u2014 the last untested technical-analysis family, tested at breadth with 1,988 powered trades. Technical analysis as a family is now fully closed (crossover/z-score families earlier, patterns now).",
+      "status": "standing",
+      "tests": [
+        "T106"
+      ],
+      "title": "Chart patterns close: the last technical-analysis family fails"
+    },
+    {
+      "id": "F-39",
+      "source": {
+        "file": "arsenal/buyback_actuals_test109/data_verification_log.md",
+        "section": "verdict"
+      },
+      "statement": "XBRL flow tags carry quarterly, YTD, and cumulative contexts in the same filing, and the median tie-break borrowed from #102 blends them into values appearing in no filing (AON FY2025: $500M YTD + $250M quarterly in one filing, median $375M; AON retired-value 10-K: $1,000M flow + $26,200M cumulative since 2012, median $13,600M, ~13x the true flow). The sum check is vacuous under the median (an algebraic identity) and cannot catch this; the cross-context agreement check is the real validation and must lead any future XBRL-flow test. Test #109 blocked at Stage D under its pre-committed stopping point: cross-context agreement 89.95% (bar 100% modulo $1), failures structural (196 of 456 exceed 1% of the quarterly value, max $4.7B \\u2014 PYPL FY2017 differenced $300M vs quarterly $4,999M); 13.1% of winning groups have no in-year context (bar 10%). The buyback-actuals lens closes as constructed from free EDGAR XBRL. Open question, under audit: #102 and #104 used the same median tie-break for flow tags \\u2014 whether their panels carry the same context corruption is unanswered; no verdict is changed by this finding (both were NULLs, so the question is whether their NULLs are noisier than reported, not whether a pass is withdrawn). Audit resolved 2026-12-01 (research/xbrl_context_audit_102_104.md): the median tie-break never touched a flow, revenue, or EPS value \\u2014 it ran only inside build_resolved_shares, which was cut under D-4, so zero effect on either verdict (the shares census does show real blending, 77.5% of multi-value groups, but in a discarded series). First-in-file-order picks the YTD value 99.82\\u2013100% of the time per tag; flow/revenue agreement 98.18%/97.45% at a 1% tolerance, better than #109's 95.68%. One real defect: AMZN's 10-Qs carry OCF/net income under a TTM context, picked as YTD for every Q1\\u2013Q3 since 2021 (~70 name-months per tag, TTM OCF overstated ~17%) \\u2014 immaterial to both verdicts, but a latent defect in the shared extract_entries (it ignores start) that any future test reusing it inherits. Both NULLs stand as licensed; detectable edges move negligibly (~0.38% \\u2192 ~0.39%/trade, ~0.27% \\u2192 ~0.28%).",
+      "status": "standing",
+      "tests": [
+        "T102",
+        "T104"
+      ],
+      "title": "XBRL context corruption: the median tie-break blends contexts; the sum check is vacuous"
+    },
+    {
+      "id": "F-40",
+      "source": {
+        "file": "arsenal/buyback_announcements_test108/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Buyback announcements (test #108) are the sixth gate pass voided by its own placebo (#86, #90, #92, #93, #95, now #108) \\u2014 and the cleanest demonstration of the pattern yet: the signal clears all 8 binding checks (gate 8/9, +9.22%, t = 2.89, 367 trades, DD -3.24%, blocks 7/9), yet the placebo voids on all three triggers at once (median +9.39% exceeds the true return; t >= 2.0 in 76.5% of 200 perms). Neither timing nor selection carries an edge: random dates for the same names earn +8.74% median (A1), and random names on the same clustered dates earn +11.79% median \\u2014 more than the announcing names themselves. The +9.22% is market drift under clustered 20-day holds. Two design lessons: the \\u00a74 earnings exclusion was load-bearing (63.4% of classified NEW events sit in Item 2.02 filings \\u2014 without it this would have been a re-test of the closed PEAD lens wearing a buyback costume), and the S&P 500 universe, not the classifier, is the binding constraint on scale (11,839 NEW events collapse to 370 usable ones, mostly on CIK mapping). The classifier itself was fixed honestly in-round: round 1 blocked at 77.3% precision, the D-3 revision was recorded before any new-sample validation, and round 2 on a fresh sample passed at 83.3%/83.3%. The buyback-announcements lens closes as run; a future variant needs a different mechanism, not a different classifier threshold. Count update: 12 positive backtests have now fooled us (6 placebo voids + 6 validation withdrawals).",
+      "status": "standing",
+      "tests": [
+        "T108"
+      ],
+      "title": "Sixth gate pass voided by its own placebo: buyback announcements are drift"
+    },
+    {
+      "id": "F-41",
+      "source": {
+        "file": "arsenal/fed_liquidity_test111/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Fed liquidity (test #111) fails as a timing signal because the mechanism is backwards in crises: net liquidity expands as the Fed's RESPONSE to stress (QE), so a rule that goes long when liquidity expands is long into falling markets \u2014 in 2008 it was long 32/53 weeks and lost -$4,306.78, and the -41.56% drawdown is the 2007\u20132008 crash ridden long. The 2022 mirror proves it the other way: QT made dNL negative, the strategy sat flat 28/52 weeks and made +$1,638.44 while SPY fell. The +169.17% (t = 2.64, gate 7/9, fails DD only) is mostly drift: the placebo voids on V-2 (random weekly timing banks 58.1% of the return) and V-3 (t >= 2.0 in 31.0% of 200 perms) \u2014 being long 54% of weeks in a 23-year bull market is most of the story, and the signal roughly doubles random without beating the placebo bar. Lesson: a timing rule keyed to a counter-cyclical policy variable inherits the cycle's direction; the variable's sign flips with the regime it is meant to predict. The Fed-liquidity lens closes as run (pioneer ideation entry 4, 0-for-1 powered NULL).",
+      "status": "standing",
+      "tests": [
+        "T111"
+      ],
+      "title": "Fed liquidity is counter-cyclical: a timing rule keyed to it inherits the cycle's direction"
+    },
+    {
+      "id": "F-42",
+      "source": {
+        "file": "arsenal/onchain_crypto_test110/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Symmetric long/short on crypto is unbankable as constructed: a $1,000 crypto short can lose $5,851 in a month (short DOGE Jan 2021), and a dollar-neutral crypto book can lose multiples of its capital \u2014 test #110's book went to -$28,179.51 on $10k (pooled -381.80%, DD -370.89%). The failure is the short leg (-$75,711, -3.92%/trade vs longs +$37,532, +1.63%/trade): shorting crypto into 2015\u20132026 means shorting assets that 10\u2013100x in weeks. MVRV mean-reversion is significantly negative, not just null (leg B -349.67%, t -2.75): high MVRV marked the middle of parabolic runs, not the top. Activity momentum is flat (leg A -32.12%, t -0.24). Exchange flows are flat with the restatement caveat intact (leg C -13.72%, t -0.52; S1 NOT COMPUTABLE per the frozen fallback; S2 revised -18.26% vs as-published +4.54% on 18 trades). Lesson: in crypto the short leg does not just give back the long leg's gains, it bankrupts the book \u2014 any future crypto construction must cap short losses (defined-risk) or drop the short leg entirely. The long legs are positive but unclaimed (same-window, post-hoc, like #102/#104). The on-chain crypto lens closes as run.",
+      "status": "standing",
+      "tests": [
+        "T110"
+      ],
+      "title": "Symmetric long/short crypto is unbankable: the short leg bankrupts the book"
+    },
+    {
+      "id": "F-43",
+      "source": {
+        "file": "arsenal/github_dev_activity_test113/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "GitHub dev activity does not lead token returns: a monthly cross-sectional dev-activity growth ranker, long-only top decile, earns +162.04% (t 1.99) but random selection from the same universe earns +150.33% median \u2014 two random seeds beat the real book outright \u2014 and permuted scores clear t >= 2.0 in 43.5% of placebo perms (median +131.20%, 81% of real). The +162% is universe drift, not timing: the eligible universe itself rose 5.3x (EW buy-and-hold +531.91%) and 2021 carries 69% of the pooled total. The mechanism \u2014 builders build before price moves \u2014 does not survive contact with the data, or it is priced the moment it happens. What this does not say: dev activity carries no information in any construction \u2014 only that this monthly growth ranker has no edge over random selection at this power. The GitHub-dev-activity lens (pioneer entry 3) closes as run.",
+      "status": "standing",
+      "tests": [
+        "T113"
+      ],
+      "title": "GitHub dev activity does not lead token returns: the ranking is indistinguishable from random names"
+    },
+    {
+      "id": "F-44",
+      "source": {
+        "file": "arsenal/polymarket_odds_test115/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Polymarket Fed odds do not lead Treasuries: daily changes in the next meeting's implied 25bp-cut probability earn -17.52% (t -1.25) timing TLT at a one-day horizon \u2014 worse than random timing (median -$1,127 vs real -$1,752). The odds repackage the same public macro data the bond market already prices, and the bond market is deeper and faster. The loss concentrates where the mapping breaks: October 2024 is 42% of it, when yields surged on post-election fiscal repricing \u2014 a driver cut odds cannot see. What this does not say: prediction-market odds carry no information in any construction \u2014 only that the daily change in the next meeting's cut probability does not time TLT at >= ~0.15%/trade. The Polymarket-odds lens (pioneer entry 2, Fed leg) closes as run.",
+      "status": "standing",
+      "tests": [
+        "T115"
+      ],
+      "title": "Polymarket Fed odds do not lead Treasuries: the signal loses to random timing"
+    },
+    {
+      "id": "F-45",
+      "source": {
+        "file": "arsenal/crowded_shorts_test112/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Crowded shorts do not squeeze: a FINRA short-interest ranker (DTC top decile + >=5% SI decline -> long, 20-day hold) earns +70.07% (t 3.32) but random names on the same decline trigger earn +53\u201397% (A1 median +$6,121 vs real +$7,007), and permuted DTC rankings earn a median +66.29% with t >= 2.0 in 92.5% of placebo perms. The +70% is 20-day exposure to a rising large/mid-cap universe, not crowding \u2014 the book underperforms an equal-weight buy-and-hold of its own universe (+103.14%). The gate fails where it should: the -25.56% drawdown is March 2020, and the concentration diagnostics point at the same week. Daily short volume does not fall after the SI decline is published (57.85% vs 55.29% trailing), so the covering interpretation is not supported by flow either. What this does not say: it does not test the decline trigger alone (a separate future test; the trigger's return is already measured by A1), SI % of float (no free historical float), or a pre-2018 window (no free data). The crowded-shorts lens (pioneer entry 5) closes as run.",
+      "status": "standing",
+      "tests": [
+        "T112"
+      ],
+      "title": "Crowded shorts do not squeeze: the return is the trigger, not the rank"
+    },
+    {
+      "id": "F-46",
+      "source": {
+        "file": "arsenal/stablecoin_supply_test116/data_verification_log.md",
+        "section": "verdict"
+      },
+      "statement": "Stablecoin supply growth cannot be tested at powered scale as a time-series timing signal: the top-quartile state persists in 15\u201354 episodes over 12 years (54 for the frozen combined trailing-252d-quartile shape, 1,245 long days), far below 150 effectively-independent trades. The daily-trade counting that powered #101/#111/#115 does not transfer \u2014 those signals refreshed daily (news tone, weekly liquidity changes, daily odds changes); this one does not. The 'effectively-independent' qualifier in the power gate is doing real work here \u2014 it is the difference between 1,245 counted days and 54 decisions. Alternatives do not rescue it: 1-day holds count one slow decision hundreds of times; long/short top+bottom quartile is 137 episodes, still under 150 and violates long-only; BTC+ETH adds zero episodes (same signal, same dates, cross-ticker episode rule). Any future supply test needs a faster-refreshing signal (a different hypothesis, designed from scratch with its own guardrail) or accepts INCONCLUSIVE scale. The idea itself is not refuted \u2014 it is untestable in this construction. The stablecoin-supply lens (pioneer entry 6) closes as blocked on power.",
+      "status": "standing",
+      "tests": [
+        "T116"
+      ],
+      "title": "Stablecoin supply growth is untestable at powered scale: the signal persists in episodes, not trades"
+    },
+    {
+      "id": "F-47",
+      "source": {
+        "file": "arsenal/insider_purchases_test105/results/report.md",
+        "section": "verdict"
+      },
+      "statement": "Insider purchases do not time stocks: a Form 4 code-P rule (officers/directors only, 90-trading-day hold) earns +114.64% (t 3.62, 326 trades) but is beaten by its own random twin (A1 5-seed median +128.72%; 4 of 5 random-name seeds beat the real signal) and reproduced by its placebo (median +112.22%; t >= 2.0 in 95.0% of perms). Shuffled dates earn +125.60% \u2014 neither the insider's identity nor the timing matters. The +114.64% is market drift in a long-only 90-day-hold construction, not insider information; the equal-weight buy-and-hold of the same window earns +157.25%. The 10-concurrent cap is the binding constraint (3,898 cap-skips), so the test effectively samples ~10 positions at a time, earliest-filing first. The insider/Form 4 family closes as run \u2014 the first and only test of a new-data family, powered with 326 trades, voided by its own placebo.",
+      "status": "standing",
+      "tests": [
+        "T105"
+      ],
+      "title": "Insider purchases do not time stocks: random names and shuffled dates earn more"
+    }
+  ],
+  "candidates_not_seeded": [
+    {
+      "candidate": "91 of 126 relabelled verdict entries are INCONCLUSIVE \u2014 three-quarters of the verdict history was 'not enough data to tell', not 'no edge'.",
+      "why_not_seeded": "The counts (25 NULL / 91 INCONCLUSIVE / 10 mixed / 126 total) are recorded in MEMORY.md, not stated in ARSENAL.md or a design doc; ARSENAL.md's cutover note states the rule, not the counts."
+    },
+    {
+      "candidate": "The variance risk premium is visible in the random baseline (5-seed median +16.46%) but the 30-delta strangle rule does not capture it reliably.",
+      "why_not_seeded": "The numbers are in the v2 json (random_5seed_median_oos_pct 16.46, strategy +27.59% failing on drawdown/concentration), but the lesson as worded was not located verbatim in ARSENAL.md or a design doc."
+    },
+    {
+      "candidate": "Concentration is a momentum-selection problem, not a universe-size problem (B11).",
+      "why_not_seeded": "The B11-specific phrasing was not located verbatim; the seeded finding F-04 covers the verified part (concentration is structural to selection)."
+    },
+    {
+      "candidate": "Every rearrangement that 'helped' only cut trades against a ~0% gross edge.",
+      "why_not_seeded": "Stated in FOUNDATIONS.md / the session record, not in ARSENAL.md or a design doc."
+    },
+    {
+      "candidate": "'Trend at breadth is closed' should be held PROVISIONAL pending the episode-archetype question (whether the C10/month/quarter bars apply the same way to always-invested multi-month-hold books).",
+      "why_not_seeded": "A reviewer's judgment (Claude's #87 review, relayed 2026-11-29), not a finding from the test record itself. The positive_control.md amendments it prompted (\u00a75.3 compound row, \u00a75.4 block-shuffle placebo, \u00a76.5 SG Trend Index diagnostic) are recorded in that doc's \u00a79 log."
+    }
+  ]
+}

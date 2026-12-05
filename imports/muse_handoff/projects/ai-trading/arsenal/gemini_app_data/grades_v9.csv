@@ -1,0 +1,119 @@
+id,grade,gate,t,placebo_void,fragility,reason
+BASE-01,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate; headline return/t are per-cell strings, no single pooled gate."
+BASE-02,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no single pooled gate/t/placebo on record.
+BASE-03,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no single pooled gate/t/placebo on record.
+BASE-04,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no single pooled gate/t/placebo on record.
+BASE-05,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no single pooled gate/t/placebo on record.
+BASE-06,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (NULL on 15m / INCONCLUSIVE on 1h); no single pooled gate.
+R01-01,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (BTC/ETH, 15m/1h); mixed signs, no pooled return."
+R01-02,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (4 cells); no pooled return.
+R01-03,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no pooled return.
+R01-04,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no pooled return.
+R02-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no pooled return.
+R02-02,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no pooled return.
+R02-03,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; includes the broken-estimator Hurst cell (gate never bound).
+R02-04,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (BTC/ETH/SOL 4h); provisional admissions withdrawn in round 3 (see R03-01).
+R02-05,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; 0-6 trades per cell.
+R02-06,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; 0-6 trades per cell.
+R02-07,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (lead-lag, 2 directions x 2 TFs); no pooled return."
+R02-08,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; no pooled return.
+R03-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (BTC/ETH/SOL rising-window validation); the round-2 provisional withdrawals land here.
+R03-02,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (8 stock cells); no pooled return.
+R03-03,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate; mixed NULL/INCONCLUSIVE across cells.
+R03-04,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (VoV, 4 cells); no pooled return."
+R03-05,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (8 stock cells, 11-19 trades each); trade-starved."
+R04-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (12 stock cells); the AMZN provisional cell was withdrawn in round 5 (R05-01).
+R04-02,Fail,"5-check gate, 0.30% costs",,,,"Degenerate: 0 trades (untestable, trade-starved); no evidence either way."
+R04-03,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (funding carry, 4h/daily); no pooled return."
+R04-04,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (4 cells, 10-49 trades); no pooled return."
+R05-01,Fail,"5-check gate, 0.30% costs",,,,"Single-test validation (AMZN window 2): return -1.45%, n=33; round-4 provisional withdrawn."
+R05-02,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (BTC/ETH funding, 11/12 trades); no pooled return."
+R06-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (BTC/ETH funding); all cells negative but no pooled return on record.
+R07-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (12 FX cells); no pooled return.
+R08-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (12 stock cells); no pooled return.
+R09-01,Fail,Realistic-FX-cost gate 0.05%,,,,"Single-test admission (GBPUSD 1d mean reversion, +5.00%) WITHDRAWN in round 10 - third window OOS -5.86%, gross edge sign flip. Withdrawn-pass rule (M2/M4)."
+R10-01,Fail,Realistic-FX-cost gate 0.05%,,,,"Single-test validation (GBPUSD window 3): return -5.86%, n=38; round-9 admission withdrawn."
+R11-01,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (gap fade, 6 cells); no pooled return."
+R12-01,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (cross-sectional fade, 6 cells); no pooled return."
+R13-01,UNGRADED,"5-check gate, 0.30% costs",,,,Multi-cell aggregate (10 commodity cells); the NATGAS provisional cell was withdrawn in round 14 (R14-01).
+R14-01,Fail,"5-check gate, 0.30% costs",,,,"Single-test validation (NATGAS window 2): return -47.41%, n=37; round-13 provisional withdrawn - largest sign flip on record."
+R15-01,UNGRADED,"5-check gate, 0.30% costs",,,,"Multi-cell aggregate (funding-extreme fade, BTC/ETH); no pooled return."
+R16-01,UNGRADED,Gate W 8 checks + pre-registered significance check (t ≥ 2.0),,,,"Multi-cell aggregate (fitted OU, 4 cells); no pooled return."
+R16-02,UNGRADED,Gate W 8 checks + pre-registered significance check (t ≥ 2.0),,,,"Multi-cell aggregate (fitted OU, 4 cells); no pooled return."
+B-01,UNGRADED,Gate B,,,,Positive return (+7.57%); no t and no placebo on record (pre-placebo era) - evidence incomplete.
+B-02,UNGRADED,Gate B 2/8,,,,"Positive return (+3.72%), gate 2/8; no t and no placebo on record - evidence incomplete."
+B-03,UNGRADED,Gate B 3/8,,,,"Positive return (+4.85%), gate 3/8; no t and no placebo on record - evidence incomplete."
+B-04,UNGRADED,Gate B 3/8,,,,"Positive return (+5.21%), gate 3/8; no t and no placebo on record - evidence incomplete."
+B-05,UNGRADED,Gate B 3/8,,,,"Positive return (+0.98%), gate 3/8; no t and no placebo on record - evidence incomplete."
+B-06,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+B-07,Fail,Gate B 3/8,,,,Negative pooled return (-18.78%).
+B-08,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+B-09,Fail,Gate B 5/8,,,,Negative pooled return (-13.14%).
+B-10,UNGRADED,Gate B 4/8,,,,"Positive return (+39.60%), gate 4/8; no t and no placebo on record - evidence incomplete."
+B-11,UNGRADED,Gate B 6/8,,,,"Positive return (+15.02%), gate 6/8; no t and no placebo on record - evidence incomplete."
+B-12,UNGRADED,Gate B 5/8,,,,"Positive return (+7.60%), gate 5/8; no t and no placebo on record - evidence incomplete."
+B-13,Fail,Gate B 3/8,,,,Negative pooled return (-17.17%).
+B-14,UNGRADED,Gate B 6/8,,,,"Positive return (+3.34%), gate 6/8; no t and no placebo on record - evidence incomplete."
+B-15,UNGRADED,Gate B 6/8,,,,"Positive return (+13.14%), gate 6/8; no t and no placebo on record - evidence incomplete."
+B-16,Fail,Gate B 4/8,,,,Negative pooled return (-23.11%).
+B-17,Fail,Gate B 4/8,,,,Negative pooled return (-9.21%).
+B-18,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+B-19,UNGRADED,Gate B 6/8,,,,"Positive return (+1.74%), gate 6/8; no t and no placebo on record - evidence incomplete."
+B-20,Fail,Gate B 4/8,,,,Negative pooled return (-13.30%).
+B-21,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+B-22,UNGRADED,Gate B 7/8,,,0,"Near-miss (7/8); ruler-v2 §7 diagnostic complete (t=2.51 gross, beats random, F=0, fails C10 only) but no placebo on record - placebo absence is a gap, not cleanliness."
+B-23,UNGRADED,Gate B 7/8,,,0,"Near-miss (7/8); ruler-v2 §7 diagnostic complete (t=2.13 gross, beats random, F=0, fails C10 only) but no placebo on record."
+B-24,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+B-25,UNGRADED,Gate B 6/8,,,,"Positive return (+11.32%), gate 6/8; no t and no placebo on record - evidence incomplete."
+B-26,Fail,Gate B (not run),,,,"Degenerate: BLOCKED, no data - no test ran."
+B-27,UNGRADED,"Gate B binding 4/7, full 5/8",,,,"Positive return (+5.81%), gate 4/7 binding; no t and no placebo on record - evidence incomplete."
+B-DISC-08,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: no test ran (formalisation bar not passed - no pattern formalised).
+W-01,UNGRADED,Gate W,,,,"Headline-only; no stored gate fraction, t, or placebo."
+W-02,UNGRADED,Gate W 6/8,,,,"Positive return (+113.11%), gate 6/8; no t and no placebo on record - evidence incomplete."
+W-03,UNGRADED,Gate W 5/8,,,,"Positive return (+77.82%), gate 5/8; no t and no placebo on record - evidence incomplete."
+GZ-01,Fail,"Gate B binding 3/7, full Gate B 4/8",,,,Negative pooled return (-6.64%).
+GZ-02,UNGRADED,Gate B 2/8; binding 7-check FAIL,,,,"Underpowered (n=21), gate 2/8, no placebo - evidence too thin to grade."
+GZ-03,UNGRADED,Gate W,,,,Multi-cell aggregate (NVDA cell t=2.57 vs others INCONCLUSIVE); no single pooled verdict.
+GZ-04v2,UNGRADED,Gate W 5/7,0.23,,,"Positive return (+27.59%), t=0.23; no placebo on record - evidence incomplete."
+GZ-04v3,Fail,Gate W 2/7,-0.04,,,Negative pooled return (-3.90%).
+GZ-04v4,Fail,Gate W 2/7,-0.61,,,Negative pooled return (-33.05%).
+GZ-04v5,Fail,Gate W 2/7,-0.69,,,Negative pooled return (-32.96%).
+GZ-04v6,UNGRADED,Gate W 6/7,1.53,,0,"Near-miss (6/7); ruler-v2 §7 diagnostic complete (t=1.53 net, beats random, F=0, fails DD/t/C10) but no placebo on record."
+FITTED-PAIRS,UNGRADED,Gate W,2.06,,,Multi-cell aggregate (BTC/ETH vs AAPL/MSFT); no single pooled gate.
+T070,Fail,Gate W 4/8,-1.1,,,"Negative pooled return (-1.49%, ARGUS)."
+T074,Fail,Gate W 1/8 pooled,-0.28,,,"Negative pooled return (-25.74%, GARCH filter)."
+T075,UNGRADED,Gate W 1/8,,,,Multi-cell aggregate (BTC/ETH OU trailing); no pooled return.
+T080,Fail,Protocol 1 5-check gate per cell,,,,Negative pooled return (-3.01%).
+T081,Fail,"Gate B (formalisation bar, not passed)",,,,Degenerate: zero qualifiers under the pre-registered bar - no test ran.
+T082,UNGRADED,Gate W 5/8,0.55,,,"Positive return (+8.87%), t=0.55; no placebo on record - evidence incomplete."
+T083,UNGRADED,Gate B 4/8,1.94,,0,"Ruler-v2 §7 diagnostic complete (t=1.94 gross, beats random, F=0, fails t/fold-1/C10) but no placebo on record."
+T084,Fail,Ruler v2 6/9,2.2,false,0,Loses to random (seed-42 +74.35% vs real +73.23%); fails DD + episode; no placebo on record.
+T085,Fail,Ruler v2 3/9,-2.36,false,0,Negative return (-51.93%); loses to random; placebo clean but return dominates.
+T086,Fail,Ruler v2 9/9,2.71,true,1,Placebo VOID (median placebo +28.53% = 51.5% of true; t>=2.0 in 27.0% of perms); 9/9 gate pass voided.
+T087,B,Ruler v2 8/9 (87c),2.07,false,0,"Best variant 87c graded (M1): return +48.35%, t=2.07, beats random, trend-shuffle placebo NOT voided (median 53.43% vs real 64.05% - thin but not voided); fails exactly one binding check (episode, stored 8/9; M5 - not re-adjudicated under the revised ruler)."
+T088,Fail,Ruler v2 8/9,3.76,true,1,Loses to random (F-a seed-42 +56.31% vs real +55.04%); value + quality legs placebo-void (void_F6).
+T089,UNGRADED,Ruler v2 6/8,2.31,,0,"Timing placebo is diagnostic-only by design (no void rule); median 39.89% ~= real 40.24% - timing adds nothing - but no void recorded; fails 2 binding checks (DD, concentration)."
+T090,Fail,Ruler v2 7/9,1.54,true,0,Placebo VOID (median +17.40% = 61% of true; t>=2.0 in 11.5% of perms).
+T091,C,Ruler v2 6/9,0.51,false,0,"Return +8.90%, beats random, placebo CLEAN (median -1.85%, t>=2.0 in 2.5%); fails multiple binding checks (DD, concentration, t=0.51)."
+T092,Fail,Ruler v2 2/9,-0.47,true,0,Placebo VOID; negative return (-2.87%); loses to random (beats_random=false).
+T093,Fail,Ruler v2 8/9,2.43,true,1,Placebo VOID on V-3 (random 4-day holds clear t>=2.0 in 13.0% of perms); 8/9 gate pass voided.
+T094,Fail,not computable,,,,Degenerate: 0 OOS trades (stand-down deadlock); placebo not applicable.
+T095,Fail,Ruler v2 6/9,1.69,true,0,Placebo VOID (risk-system shuffle median +28.45% = 87.5% of true; t>=2.0 in 9.5% of perms).
+T096,Fail,Ruler v2 6/9,1.22,false,0,Loses to random (seed-42 +71.17% vs real +55.73%); placebo clean but check 2 fails.
+T097,B,Ruler v2 8/9,1.18,false,0,"Return +30.49%, beats random (seed-42 +0.21%), placebo NO void (median +24.61%, real at 79.5th pct); fails exactly one binding check (t=1.18). Manual flag: A1 pairing-shuffle +31.07% matches the real book - the gate's check-2 random is what the rule uses, but the pairing adds nothing."
+T098,Fail,Ruler v2 2/9,-1.57,false,0,Negative return (-16.21%); placebo clean (both shuffles) but return dominates.
+T099,Fail,Ruler v2 5/9,-0.06,false,0,Negative return (-0.20%); placebo clean but return dominates.
+T100,Fail,Ruler v2 9/9,2.07,false,1,Gate pass WITHDRAWN on Protocol L validation (W1 sign flip; all three window placebos void). Pooled placebo did not void (4.5% vs 5% bar) - the validation evidence governs. Withdrawn-pass rule (M2).
+T101,Fail,Ruler v2 2/9,-0.21,false,0,Negative return (-0.83%); loses to random; placebo clean.
+T102,C,Ruler v2 4/9,-0.01,false,0,"Return +2.93%, beats random (seed-42 +1.70%), placebo CLEAN (median -7.14%, t>=2.0 in 0.0%); fails multiple binding checks (4/9); t=-0.01."
+T104,C,Ruler v2 7/9,0.21,false,0,"Return +2.40%, beats random, placebo CLEAN (median -6.25%, t>=2.0 in 0.5%); t=0.21 < 1.0 (only failing binding check; concentration not read - denominator guard binds)."
+T105,Fail,Ruler v2 7/9,3.62,true,0,"Positive pooled return (+114.64%, t=3.62) but placebo fires V-2/V-3 (median +112.22% = 98% of real; t>=2.0 in 95.0% of 200 perms) - random names earn more (A1 5-seed median +128.72% vs real +114.64%); shuffled dates earn +125.60%. Gate 7/9, fails DD (-28.07%) and benchmark (non-binding). Verdict FAIL NULL per #106/#111 precedent (no pass to void at 7/9)."
+T106,Fail,Ruler v2 4/9,-1.8,false,0,"Negative pooled return (-70.61%, t=-1.80); placebo CLEAN (median -4.56%, t>=2.0 in 0.0%) - the NULL is licensed; return dominates."
+T108,Fail,Ruler v2 8/9,2.89,true,1,Placebo VOID on all three triggers (median +9.39% > true +9.22%; t>=2.0 in 76.5% of 200 perms); 8/9 gate pass voided - sixth placebo void.
+T110,Fail,Ruler v2 1/9,-2.37,false,0,"Negative pooled return (-381.80%, t=-2.37); placebo CLEAN (median -415.59%, t>=2.0 in 0.0%) - the NULL is licensed; return dominates. Leg B MVRV mean-reversion significantly negative (-349.67%, t=-2.75); short leg -$75,711 vs longs +$37,532; book went negative (final equity -$28,179.51)."
+T111,Fail,Ruler v2 7/9,2.64,true,0,"Placebo VOID on V-2/V-3 (median +$9,822.89 = 58.1% of true; t>=2.0 in 31.0% of 200 perms); 7/8 binding (fails DD -41.56% only); return +169.17%, t=2.64, beats random - the +169% is mostly drift (random timing banks 58%)."
+T112,Fail,Ruler v2 7/9,3.32,true,0,"Positive pooled return (+70.07%, t=3.32) but placebo fires V-2/V-3 (median +66.29% = 94.6% of real; t>=2.0 in 92.5% of 200 perms) - the return is the decline trigger, not the rank; A1 median +$6,120.91 vs real +$7,006.81. Gate 7/9, fails DD (-25.56%, Mar 2020). Verdict FAIL NULL per design D-3 (VOID requires all 8 binding checks; no pass to void at 7/9)."
+T113,Fail,Ruler v2 5/9,1.99,true,0,"Positive pooled return (+162.04%, t=1.99) but placebo fires V-2/V-3 (median +131.20% = 81% of real; t>=2.0 in 43.5% of 200 perms) - drift, not timing; A1 5-seed median +150.33%, two random seeds beat the real book outright. Gate 5/9, fails DD (-25.72%) and concentration (month 32.88%). Verdict FAIL NULL per #106/#111 precedent (no pass to void at 5/9)."
+T115,Fail,Ruler v2 2/9,-1.25,false,0,"Negative pooled return (-17.52%, t=-1.25); placebo CLEAN (median -$1,755.76, t>=2.0 in 0.0%) - the NULL is licensed; return dominates. Gate 2/9 (corrected from stored 1/8 binding in v8 per the nine-row convention; only trade count passes among binding checks, check 3 passes non-binding, flat 66% of days in a bond bear market, not timing). Real signal LOSES to random timing (A1 median -$1,126.99 vs real -$1,751.82)."
+CTRL-B,UNGRADED,Ruler v2,0.0068,true,0,"Positive control, not an arsenal candidate. (Section 5.3 VOID: return +1.04%, t=0.0068, timing-shuffle void fired.)"
+CTRL-A,UNGRADED,Ruler v2,6.2743,false,0,"Positive control, not an arsenal candidate; grading it would put a ruler-calibration instrument in the portfolio queue. (A2: +172.29%, t=6.27, timing shuffle not voided, fails only literal C10 + asset-class bar.)"

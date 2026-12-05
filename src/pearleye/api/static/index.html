@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pearleye — Quant Orchestrator & R&amp;D Command</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Pearleye</h1>
+      <span id="mode-pill" class="pill accent">SIMULATED</span>
+      <span id="live-lock-pill" class="pill good">LIVE LOCKED</span>
+      <span id="as-of" class="brand-sub">Loading...</span>
+    </div>
+    <div class="controls">
+      <label class="brand-sub" for="tick-vix">VIX</label>
+      <input id="tick-vix" type="number" step="0.5" value="16.2" style="width:74px;" />
+      <button id="tick-btn" class="btn primary">Run Tick</button>
+      <button id="stress-btn" class="btn warn" title="Simulate EY drawdown stress to inspect governor throttling">Stress EY (-12% DD)</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="active" data-tab="overview">Overview &amp; Profits</button>
+    <button data-tab="rd">R&amp;D Pipeline &amp; Quant AI</button>
+    <button data-tab="sleeves">Algos &amp; Sleeves</button>
+    <button data-tab="research">Testing Ledger</button>
+    <button data-tab="income">Income, Fills &amp; Governors</button>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="tab-overview">
+      <div class="grid">
+        <div class="card">
+          <div class="kpi-label">Total Equity</div>
+          <div class="kpi-val" id="kpi-equity">$0</div>
+          <div class="kpi-sub" id="kpi-cash">Cash: $0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Realized Passive Income</div>
+          <div class="kpi-val pos" id="kpi-income">$0</div>
+          <div class="kpi-sub" id="kpi-run-rate">Yield Run-Rate: $0/mo</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Unrealized P&amp;L</div>
+          <div class="kpi-val" id="kpi-unrealized">$0</div>
+          <div class="kpi-sub" id="kpi-exposure">Gross 0% · Net 0%</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Portfolio Drawdown</div>
+          <div class="kpi-val" id="kpi-dd">0.00%</div>
+          <div class="kpi-sub" id="kpi-sleeves-count">0 active · 0 testing</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">R&amp;D &amp; Research</div>
+          <div class="kpi-val" id="kpi-tests">0</div>
+          <div class="kpi-sub" id="kpi-grades">Grade B: 0 · Active R&amp;D: 0</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Portfolio Equity Curve</h2>
+            <span id="curve-delta" class="kpi-sub"></span>
+          </div>
+          <svg id="equity-chart" class="chart-box" viewBox="0 0 640 190" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Income &amp; Tier Allocation</h2>
+          </div>
+          <div id="income-bars"></div>
+          <div style="border-top:1px solid var(--border);margin:12px 0;"></div>
+          <div id="tier-bars"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Active Sleeves &amp; Graduated Governors</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sleeve</th>
+                  <th>Tier</th>
+                  <th>Governor</th>
+                  <th class="num">Target</th>
+                  <th class="num">Effective</th>
+                  <th class="num">t-stat</th>
+                </tr>
+              </thead>
+              <tbody id="overview-sleeves-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Current Netted Positions</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Symbol</th><th class="num">Quantity</th></tr>
+              </thead>
+              <tbody id="positions-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- R&D PIPELINE & QUANT AI -->
+    <section id="tab-rd" class="hidden">
+      <div id="rd-stage-strip" class="stage-strip"></div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Assign Hypothesis to Quant AI (Closed-Family Guardrail Active)</h2>
+          <button id="toggle-rd-form" class="btn primary">+ New Hypothesis</button>
+        </div>
+        <div id="rd-form-panel" class="hidden">
+          <form id="rd-form">
+            <div class="form-grid">
+              <div class="field">
+                <label>Hypothesis ID</label>
+                <input name="hyp_id" placeholder="HYP-2026-05" required />
+              </div>
+              <div class="field">
+                <label>Title</label>
+                <input name="title" placeholder="Spot-Perp Funding Carry (Delta-Neutral)" required />
+              </div>
+              <div class="field">
+                <label>Family</label>
+                <input name="family" placeholder="structural_carry" required />
+              </div>
+              <div class="field">
+                <label>Risk Tier</label>
+                <select name="tier">
+                  <option value="core_yield">core_yield (Tier 1)</option>
+                  <option value="carry_income" selected>carry_income (Tier 2)</option>
+                  <option value="tactical_alpha">tactical_alpha (Tier 3)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Data Route</label>
+                <input name="data_route" placeholder="OKX / Deribit public funding + spot bars" required />
+              </div>
+              <div class="field">
+                <label>Expected Independent Episodes</label>
+                <input name="expected_trades" type="number" value="150" min="0" required />
+              </div>
+              <div class="field">
+                <label>Monthly Carry / Options Cycles</label>
+                <input name="expected_monthly_cycles" type="number" value="0" min="0" />
+              </div>
+              <div class="field">
+                <label class="checkbox-label"><input name="tail_bounds_defined" type="checkbox" /> Tail bounds defined for monthly cycles</label>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Structural Payer / Mechanism</label>
+                <input name="payer_mechanism" placeholder="Levered perp longs pay positive funding to delta-neutral carry providers" required />
+              </div>
+              <div class="field">
+                <label>Falsification Guardrail</label>
+                <input name="guardrail" placeholder="Rules out zero net carry after fees, borrow, and rebalance drag" required />
+              </div>
+            </div>
+            <div class="controls">
+              <button type="submit" class="btn primary">Register &amp; Generate AI Brief</button>
+            </div>
+          </form>
+        </div>
+        <div class="kpi-sub">Permanently blocked families (no re-skins):</div>
+        <div id="closed-families-chips" class="chip-row"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">R&amp;D Queue &amp; Quant AI Assignments</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Hypothesis &amp; Structural Payer</th>
+                <th>Tier</th>
+                <th>Stage</th>
+                <th>Latest Exit</th>
+                <th class="num">t-stat</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rd-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLEEVES -->
+    <section id="tab-sleeves" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Portfolio Sleeve Repertoire</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name &amp; Rationale</th>
+                <th>Tier</th>
+                <th>Stage</th>
+                <th>Grade / Verdict</th>
+                <th>Governor</th>
+                <th class="num">Return %</th>
+                <th class="num">t-stat</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="all-sleeves-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH LEDGER -->
+    <section id="tab-research" class="hidden">
+      <div class="card">
+        <div class="controls" style="margin-bottom:12px;">
+          <input id="filter-search" type="search" placeholder="Search test ID, title, or reason..." style="min-width:250px;" />
+          <select id="filter-grade">
+            <option value="">All Grades</option>
+            <option value="A">Grade A</option>
+            <option value="B">Grade B (Queue)</option>
+            <option value="C">Grade C</option>
+            <option value="Fail">Fail</option>
+            <option value="UNGRADED">Ungraded</option>
+          </select>
+          <select id="filter-verdict">
+            <option value="">All Verdicts</option>
+            <option value="PASS">PASS</option>
+            <option value="PASS_FRAGILE">PASS_FRAGILE</option>
+            <option value="FAIL_NULL">FAIL_NULL</option>
+            <option value="FAIL_INCONCLUSIVE">FAIL_INCONCLUSIVE</option>
+            <option value="VOID_PLACEBO">VOID_PLACEBO</option>
+            <option value="BLOCKED">BLOCKED</option>
+          </select>
+          <span id="research-count" class="kpi-sub"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Family</th>
+                <th>Grade</th>
+                <th>Verdict</th>
+                <th>Gate</th>
+                <th class="num">Return %</th>
+                <th class="num">t-stat</th>
+                <th class="num">Trades</th>
+                <th>Reason / Diagnosis</th>
+              </tr>
+            </thead>
+            <tbody id="tests-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCOME & GOVERNORS -->
+    <section id="tab-income" class="hidden">
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header"><h2 class="section-title">Cash-Flow &amp; Cost Ledger</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Time</th><th>Sleeve</th><th>Category</th><th class="num">Amount</th><th>Note</th></tr>
+              </thead>
+              <tbody id="income-ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-header"><h2 class="section-title">Governor State Transitions</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Time</th><th>Sleeve</th><th>Transition</th><th class="num">Scale</th><th>Reason</th></tr>
+              </thead>
+              <tbody id="governor-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header"><h2 class="section-title">Recent Netted Broker Fills</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order</th><th>Time</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Fill Px</th><th class="num">Notional</th><th class="num">Fee + Slip</th></tr>
+            </thead>
+            <tbody id="fills-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="prompt-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="section-header">
+        <h2 class="section-title" id="modal-title">Quant AI Assignment Contract</h2>
+        <div class="controls">
+          <button id="copy-prompt-btn" class="btn primary">Copy Prompt</button>
+          <button id="close-modal-btn" class="btn">Close</button>
+        </div>
+      </div>
+      <pre id="modal-prompt-text"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
