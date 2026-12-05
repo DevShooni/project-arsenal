@@ -5,7 +5,7 @@ from dataclasses import asdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from urllib.parse import parse_qs, urlparse
 
 from pearleye.desk import build_next_look, dry_run_governor, score_ruler_scratch
@@ -37,9 +37,17 @@ MIME_TYPES = {
 class PearleyeAppContext:
     """Shared application services exposed to HTTP handlers."""
 
-    def __init__(self, repo: PearleyeRepository, orchestrator: PortfolioOrchestrator) -> None:
+    def __init__(
+        self,
+        repo: PearleyeRepository,
+        orchestrator: PortfolioOrchestrator,
+        demo_mode: bool = False,
+        demo_manifest: Optional[Dict[str, Any]] = None,
+    ) -> None:
         self.repo = repo
         self.orchestrator = orchestrator
+        self.demo_mode = demo_mode
+        self.demo_manifest = demo_manifest or {}
 
 
 def build_overview_payload(ctx: PearleyeAppContext) -> Dict[str, Any]:
@@ -91,6 +99,14 @@ def build_overview_payload(ctx: PearleyeAppContext) -> Dict[str, Any]:
         "as_of": latest.timestamp if latest else utc_now_iso(),
         "execution_mode": ctx.orchestrator.config.portfolio.execution_mode.value,
         "allow_live_trading": ctx.orchestrator.config.portfolio.allow_live_trading,
+        "demo_mode": ctx.demo_mode,
+        "run_label": "DEMO — PLUMBING ONLY" if ctx.demo_mode else None,
+        "demo_run_id": ctx.demo_manifest.get("run_id") if ctx.demo_mode else None,
+        "demo_notice": (
+            "SYNTHETIC INPUTS · SIMULATED FILLS · NO BROKER · NO RESEARCH VERDICT · "
+            "K1–K7 NOT WIRED · VOL IS AN SPY PROXY"
+            if ctx.demo_mode else None
+        ),
         "portfolio": portfolio,
         "income": {
             "total": income["total"],
@@ -143,6 +159,26 @@ def make_handler(ctx: PearleyeAppContext):
                 return
             mime = MIME_TYPES.get(file_path.suffix, "application/octet-stream")
             body = file_path.read_bytes()
+            if ctx.demo_mode and filename == "index.html":
+                page = body.decode("utf-8")
+                page = page.replace(
+                    'id="mode-pill" class="pill accent">SIMULATED',
+                    'id="mode-pill" class="pill warn">DEMO · SIMULATED',
+                )
+                page = page.replace(
+                    'id="live-lock-pill" class="pill good">LIVE LOCKED',
+                    'id="live-lock-pill" class="pill good">BROKER DISABLED',
+                )
+                page = page.replace('class="demo-banner hidden"', 'class="demo-banner"')
+                page = page.replace(
+                    'id="tick-btn" class="btn primary"',
+                    'id="tick-btn" class="btn primary hidden"',
+                )
+                page = page.replace(
+                    'id="stress-btn" class="btn warn"',
+                    'id="stress-btn" class="btn warn hidden"',
+                )
+                body = page.encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(body)))
@@ -241,6 +277,12 @@ def make_handler(ctx: PearleyeAppContext):
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
+            if ctx.demo_mode:
+                self._send_json(
+                    HTTPStatus.FORBIDDEN,
+                    {"error": "DEMO dashboard is read-only; research and portfolio writes are disabled."},
+                )
+                return
             try:
                 body = self._read_json_body()
             except json.JSONDecodeError as exc:

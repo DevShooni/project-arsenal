@@ -18,7 +18,7 @@ Carry these decisions as binding policy:
 8. The D2/D3 artifact graph, immutable identity and lineage, stage exits, failure/amendment semantics, canonical-index/SQLite boundary, operating modes, kill/release workflow, and fill/cost reconciliation govern broker evidence.
 9. A `PAPER` label is not proof of broker-paper execution. A fill counts as broker-paper only when broker-side evidence supports it. A local simulator fill remains simulated regardless of its mode label.
 
-The dispatch names **IBKR paper** as the Phase 2C reference broker. The attached AG-005 source file instead names Alpaca. This design follows the current dispatch instruction; reconcile the assignment copy before an actual signup or connection. No claim about current broker terms, account availability, or instrument support is made here. IBKR paper options support must be verified as an acceptance item, not assumed.
+The owner now indicates **Alpaca API or an alternative broker** is the likely future direction. The attached AG-005 source file names Alpaca, while the earlier dispatch named IBKR. This design treats broker selection as open pending the owner's final choice; do not sign up or connect based on this preference. No claim about current broker terms, account availability, or instrument support is made here. Paper-options support for whichever broker is selected must be verified as an acceptance item, not assumed.
 
 ## 2. Current implementation boundary
 
@@ -107,7 +107,7 @@ Historical replay/simulation is a cost-model comparator, not an expected broker 
 
 ## 8. Phase 2C broker-paper acceptance plan
 
-Phase 2C is a separately authorized validation stage after D3. It is not Stage 6 readiness, research admission, sleeve promotion, or live authorization. It uses IBKR paper as the reference broker per the current dispatch, subject to resolving the contradictory broker name in the downloaded AG-005 document before any signup/connection.
+Phase 2C is a separately authorized validation stage after D3. It is not Stage 6 readiness, research admission, sleeve promotion, or live authorization. The broker is not yet selected: Alpaca is the current likely preference, with alternatives open to the owner.
 
 ### Entry prerequisites
 
@@ -158,16 +158,16 @@ The approver role, required independence, signoff sequence, and whether a second
 
 Resolve before implementation or any Phase 2C authorization:
 
-1. Reconcile the broker conflict: current dispatch says IBKR; attached AG-005 says Alpaca. This design follows the dispatch. The owner must confirm the authoritative assignment copy before signup or connection.
+1. Select the Phase 2C broker and environment. The owner currently expects Alpaca API or an alternative; the earlier dispatch said IBKR. Confirm a broker and account scope before signup or connection.
 2. Set numeric fill-quality thresholds by asset/instrument, order type, side, and protocol, including how many observations are sufficient and how to handle market stress/outliers.
 3. Name approver(s), independent reviewer, escalation contacts, approval expiry, and exact Phase 2C scope/window.
-4. Verify IBKR paper options support, complex-order behavior, exercise/assignment, fee reporting, buying power, partial fills, and available execution history from authoritative broker evidence before any options scope; all are currently unknown here.
+4. Verify the selected broker's paper options support, complex-order behavior, exercise/assignment, fee reporting, buying power, partial fills, and available execution history from authoritative broker evidence before any options scope; all are currently unknown here.
 5. Set reconciliation tolerances for quantities, cash, currencies, timestamps, corporate actions, fees, and broker statement timing.
 6. Choose the external secret-provider/operator process, account/environment preflight evidence, and permitted adapter API versioning.
 7. Resolve the policy mechanics already identified in D3: source freshness/calendar limits, K3/K4 clock and position details, position-reduction handling, and authority to invoke kills.
 8. Decide whether removal of the current `LIVE` enum or an additional stronger construction-time boundary requires a migration plan; this design recommends both controls before any operational broker route.
 
-Evidence not available or not verified in this design: broker signup/account status, IBKR terms and supported paper-options capabilities, actual credentials or key ownership, external adapter behavior, broker fill quality, and runtime integration of the staged engine. The downloaded AG-005 file claims Alpaca paper keys and a Mac MCP path; that claim conflicts with the current dispatch and was not verified or used. The staged source was read as reference only and not executed. These points are unknown, not assumed.
+Evidence not available or not verified in this design: broker selection, signup/account status, terms and supported paper-options capabilities for any provider, actual credentials or key ownership, external adapter behavior, broker fill quality, and runtime integration of the staged engine. The downloaded AG-005 file mentions Alpaca keys and a Mac MCP path; that claim was not verified or used. The staged source was read as reference only and not executed. These points are unknown, not assumed.
 
 D4 is complete as a design artifact only. No adapter, approval mechanism, ledger, migration, broker integration, or acceptance run is implemented here. D5 scale remains a separate future design decision.
 

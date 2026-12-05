@@ -20,6 +20,9 @@
       <button id="tick-btn" class="btn primary">Run Tick</button>
       <button id="stress-btn" class="btn warn" title="Simulate EY drawdown stress to inspect governor throttling">Stress EY (-12% DD)</button>
     </div>
+      <div id="demo-banner" class="demo-banner hidden">
+        DEMO — PLUMBING ONLY · SYNTHETIC INPUTS · SIMULATED FILLS · NO BROKER · NO RESEARCH VERDICT
+      </div>
   </header>
 
   <nav>
@@ -307,11 +310,11 @@
       </div>
 
       <div class="card">
-        <div class="section-header"><h2 class="section-title">Recent Netted Broker Fills</h2></div>
+        <div class="section-header"><h2 class="section-title">Recent Simulated Fills</h2></div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Order</th><th>Time</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Fill Px</th><th class="num">Notional</th><th class="num">Fee + Slip</th></tr>
+              <tr><th>Order</th><th>Time</th><th>Origin</th><th>Symbol</th><th>Side</th><th class="num">Qty</th><th class="num">Fill Px</th><th class="num">Notional</th><th class="num">Fee + Slip</th></tr>
             </thead>
             <tbody id="fills-body"></tbody>
           </table>

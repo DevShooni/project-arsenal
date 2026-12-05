@@ -99,6 +99,7 @@ function renderBars(containerId, entries, isMoney = true) {
 }
 
 let cachedTests = [];
+let demoModeActive = false;
 
 function renderTestsTable() {
   const q = document.getElementById("filter-search").value.toLowerCase();
@@ -242,9 +243,25 @@ async function refreshAll() {
   const gov = await govRes.json();
   const rd = await rdRes.json();
 
-  document.getElementById("mode-pill").textContent = ov.execution_mode.toUpperCase();
-  document.getElementById("live-lock-pill").textContent = ov.allow_live_trading ? "LIVE UNLOCKED" : "LIVE LOCKED";
-  document.getElementById("live-lock-pill").className = "pill " + (ov.allow_live_trading ? "warn" : "good");
+  demoModeActive = !!ov.demo_mode;
+  document.getElementById("mode-pill").textContent = demoModeActive ? "DEMO · SIMULATED" : ov.execution_mode.toUpperCase();
+  document.getElementById("mode-pill").className = demoModeActive ? "pill warn" : "pill accent";
+  document.getElementById("live-lock-pill").textContent = demoModeActive ? "BROKER DISABLED" : (ov.allow_live_trading ? "LIVE UNLOCKED" : "LIVE LOCKED");
+  document.getElementById("live-lock-pill").className = "pill " + (demoModeActive ? "good" : (ov.allow_live_trading ? "warn" : "good"));
+  const demoBanner = document.getElementById("demo-banner");
+  demoBanner.textContent = demoModeActive
+    ? `${ov.run_label} · ${ov.demo_notice} · RUN ${ov.demo_run_id}`
+    : "";
+  demoBanner.classList.toggle("hidden", !demoModeActive);
+  document.getElementById("tick-btn").classList.toggle("hidden", demoModeActive);
+  document.getElementById("stress-btn").classList.toggle("hidden", demoModeActive);
+  document.getElementById("tick-vix").classList.toggle("hidden", demoModeActive);
+  document.querySelectorAll('nav button[data-tab="rd"], nav button[data-tab="research"], nav button[data-tab="desk"]').forEach((button) => {
+    button.classList.toggle("hidden", demoModeActive);
+  });
+  if (demoModeActive) {
+    document.querySelectorAll("#tab-sleeves button").forEach((button) => button.classList.add("hidden"));
+  }
   document.getElementById("as-of").textContent = `As of ${ov.as_of}`;
 
   const p = ov.portfolio;
@@ -295,7 +312,7 @@ async function refreshAll() {
         <td><strong>${s.sleeve_id}</strong></td>
         <td><strong>${s.name}</strong><div class="kpi-sub">${s.description}</div></td>
         <td>${s.tier}</td>
-        <td><span class="pill">${s.stage}</span></td>
+        <td><span class="pill">${demoModeActive ? "DEMO ONLY" : s.stage}</span></td>
         <td>${s.grade} · ${verdictPill(s.verdict)}</td>
         <td>${govPill(s.governor_state)} (${fmtNum(s.governor_scale * 100, 0)}%)</td>
         <td class="num">${s.return_pct !== null ? fmtNum(s.return_pct) + "%" : "—"}</td>
@@ -373,7 +390,7 @@ async function refreshAll() {
     .map(
       (e) => `
       <tr>
-        <td>${e.timestamp}</td>
+        <td>${demoModeActive ? '<span class="pill warn">DEMO</span> ' : ""}${e.timestamp}</td>
         <td>${e.sleeve_id}</td>
         <td>${e.category}</td>
         <td class="num ${e.amount >= 0 ? "pos" : "neg"}">${fmtMoney(e.amount)}</td>
@@ -386,7 +403,7 @@ async function refreshAll() {
     .map(
       (g) => `
       <tr>
-        <td>${g.timestamp}</td>
+        <td>${demoModeActive ? '<span class="pill warn">DEMO</span> ' : ""}${g.timestamp}</td>
         <td>${g.sleeve_id}</td>
         <td>${g.from_state} &rarr; <strong>${g.to_state}</strong></td>
         <td class="num">${fmtNum(g.scale * 100, 0)}%</td>
@@ -401,6 +418,7 @@ async function refreshAll() {
       <tr>
         <td>${f.order_id}</td>
         <td>${f.timestamp}</td>
+        <td><span class="pill warn">${demoModeActive ? "DEMO · SIMULATED" : "SIMULATED"}</span></td>
         <td><strong>${f.symbol}</strong></td>
         <td><span class="pill ${f.side === "BUY" ? "good" : "warn"}">${f.side}</span></td>
         <td class="num">${fmtNum(f.quantity, 3)}</td>
