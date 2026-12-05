@@ -25,7 +25,7 @@ class PortfolioPolicy:
 
     initial_capital: float = 100_000.0
     execution_mode: ExecutionMode = ExecutionMode.SIMULATED
-    allow_live_trading: bool = False  # Hard safety lock; must be explicitly flipped + verified
+    allow_live_trading: bool = False  # Live execution disabled by default; explicit gate checked by broker
     min_cash_reserve_pct: float = 5.0
     max_gross_exposure_pct: float = 120.0
     max_net_exposure_pct: float = 100.0
