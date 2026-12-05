@@ -18,6 +18,46 @@ from pearleye.storage import PearleyeRepository, init_db
 
 
 class TestRDPipeline(unittest.TestCase):
+    def test_blank_power_declaration_fails_stage0_screen(self) -> None:
+        hyp = RDHypothesis(
+            hyp_id="HYP-BLANK-POWER",
+            title="Delta-Neutral Spot-Perp Carry",
+            family="structural_carry",
+            tier=RiskTier.CARRY_INCOME,
+            stage="question",
+            payer_mechanism="Perp longs pay carry to hedged spot+perp holder.",
+            data_route="Historical funding and spot bars",
+            guardrail="Rules out zero net carry after costs.",
+        )
+
+        self.assertEqual(hyp.expected_trades, 0)
+        self.assertEqual(hyp.expected_monthly_cycles, 0)
+        self.assertFalse(hyp.tail_bounds_defined)
+        with self.assertRaisesRegex(ValueError, "Stage 0 power check failed"):
+            validate_stage_transition("question", "data", hyp)
+
+    def test_explicit_episode_target_is_declaration_not_evidence(self) -> None:
+        hyp = RDHypothesis(
+            hyp_id="HYP-DECLARED-POWER",
+            title="Delta-Neutral Spot-Perp Carry",
+            family="structural_carry",
+            tier=RiskTier.CARRY_INCOME,
+            stage="question",
+            payer_mechanism="Perp longs pay carry to hedged spot+perp holder.",
+            data_route="Historical funding and spot bars",
+            guardrail="Rules out zero net carry after costs.",
+            expected_trades=150,
+        )
+
+        # The prospective declaration satisfies Stage 0's declaration screen;
+        # it creates no measured evidence or research verdict.
+        validate_stage_transition("question", "data", hyp)
+        self.assertEqual(hyp.expected_trades, 150)
+        self.assertEqual(hyp.verdict, Verdict.PENDING)
+        self.assertIsNone(hyp.t_stat)
+        self.assertIsNone(hyp.return_pct)
+        self.assertEqual(hyp.notes, "")
+
     def test_closed_family_guardrail_blocks_reskins(self) -> None:
         self.assertIsNotNone(
             check_closed_family_guardrail(

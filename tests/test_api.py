@@ -102,6 +102,27 @@ class TestApiServer(unittest.TestCase):
             created = json.loads(resp.read().decode("utf-8"))
             self.assertIn("HYP-OK", created["prompt"])
 
+        blank_req = Request(
+            f"http://127.0.0.1:{self.port}/api/rd/hypotheses",
+            data=json.dumps({
+                "hyp_id": "HYP-BLANK-POWER",
+                "title": "Delta-Neutral Spot-Perp Carry",
+                "family": "structural_carry",
+                "tier": "carry_income",
+                "payer_mechanism": "Levered perp longs pay positive funding",
+                "data_route": "OKX funding history",
+                "guardrail": "Rules out zero net carry",
+                "expected_trades": "",
+            }).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(blank_req) as resp:
+            created_blank = json.loads(resp.read().decode("utf-8"))
+            self.assertEqual(created_blank["hypothesis"]["expected_trades"], 0)
+            self.assertEqual(created_blank["hypothesis"]["expected_monthly_cycles"], 0)
+            self.assertFalse(created_blank["hypothesis"]["tail_bounds_defined"])
+
         with urlopen(f"http://127.0.0.1:{self.port}/api/rd/prompt?hyp_id=HYP-OK") as resp:
             prompt_data = json.loads(resp.read().decode("utf-8"))
             self.assertEqual(prompt_data["hyp_id"], "HYP-OK")

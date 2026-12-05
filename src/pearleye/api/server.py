@@ -376,7 +376,7 @@ def make_handler(ctx: PearleyeAppContext):
                         payer_mechanism=str(body["payer_mechanism"]).strip(),
                         data_route=str(body["data_route"]).strip(),
                         guardrail=str(body["guardrail"]).strip(),
-                        expected_trades=int(body.get("expected_trades", 150)),
+                        expected_trades=int(body.get("expected_trades") or 0),
                         expected_monthly_cycles=int(body.get("expected_monthly_cycles", 0)),
                         tail_bounds_defined=bool(body.get("tail_bounds_defined", False)),
                         cost_model=str(body.get("cost_model", "0.05% RT (equities) / 0.10% RT (crypto spot)")),
