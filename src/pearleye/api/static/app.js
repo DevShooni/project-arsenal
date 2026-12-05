@@ -35,7 +35,7 @@ document.querySelectorAll("nav button").forEach((btn) => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.dataset.tab;
-    ["overview", "rd", "sleeves", "research", "income", "desk"].forEach((t) => {
+    ["overview", "rd", "sleeves", "research", "income", "desk", "replay"].forEach((t) => {
       document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
     });
   });
@@ -100,6 +100,48 @@ function renderBars(containerId, entries, isMoney = true) {
 
 let cachedTests = [];
 let demoModeActive = false;
+let replayModeActive = false;
+
+function renderReplayChart(values) {
+  const svg = document.getElementById("replay-equity-chart");
+  if (!Array.isArray(values) || values.length < 2) {
+    svg.innerHTML = `<text x="20" y="95" fill="#8a99b2" font-size="13">Staged book equity points unavailable.</text>`;
+    return;
+  }
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = Math.max(1e-9, max - min);
+  const points = values.map((value, index) => {
+    const x = 14 + (index / (values.length - 1)) * 612;
+    const y = 166 - ((value - min) / span) * 140;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  svg.innerHTML = `<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${points}" />`;
+}
+
+function renderReplayView(payload) {
+  const data = payload.numbers;
+  const metrics = data.metrics || {};
+  const p5 = data.p5_placebo || {};
+  document.getElementById("replay-window").textContent = `REPLAY window: ${data.window[0]} through ${data.window[1]} · ${data.n_months} staged monthly observations`;
+  document.getElementById("replay-book-return").textContent = `${metrics.book_return_pct >= 0 ? "+" : ""}${fmtNum(metrics.book_return_pct)}%`;
+  document.getElementById("replay-benchmark-return").textContent = `${metrics.benchmark_return_pct >= 0 ? "+" : ""}${fmtNum(metrics.benchmark_return_pct)}%`;
+  document.getElementById("replay-monthly-t").textContent = fmtNum(metrics.monthly_t, 4);
+  document.getElementById("replay-max-dd").textContent = `${fmtNum(metrics.max_drawdown_pct)}%`;
+  document.getElementById("replay-core-verdict").textContent = "FAIL";
+  document.getElementById("replay-placebo").textContent = "VOIDED";
+  document.getElementById("replay-placebo-detail").textContent = `Median ${fmtNum(p5.median_return_pct)}% · ${p5.n_perms_t_ge_2}/${p5.n_perms} permutations had t ≥ 2`;
+  document.getElementById("replay-k3-releases").textContent = String(data.k3_releases);
+  document.getElementById("replay-k4-releases").textContent = String(data.k4_releases);
+  document.getElementById("replay-end-state").textContent = `Staged end state: all three legs ended in cash; ROE stood down again. K4 stood-down list: ${(data.k4_stood_down || []).join(", ") || "none recorded"}.`;
+  renderReplayChart(data.book_equities);
+  const names = ["EY-LONG", "ROE-LONG", "VOL"];
+  document.getElementById("replay-legs-body").innerHTML = names.map((name) => {
+    const leg = (data.leg_stats || {})[name] || {};
+    return `<tr><td><strong>${name}</strong></td><td class="num">${leg.total_return_pct >= 0 ? "+" : ""}${fmtNum(leg.total_return_pct)}%</td><td class="num">${fmtNum(leg.monthly_t, 4)}</td><td class="num">${fmtNum(leg.max_drawdown_pct)}%</td></tr>`;
+  }).join("");
+  document.getElementById("replay-source-path").textContent = payload.source_path;
+}
 
 function renderTestsTable() {
   const q = document.getElementById("filter-search").value.toLowerCase();
@@ -230,20 +272,44 @@ async function stopHypothesis(hypId, terminalStage, currentVerdict) {
 }
 
 async function refreshAll() {
-  const [ovRes, slRes, incRes, govRes, rdRes] = await Promise.all([
-    fetch("/api/overview"),
+  const ovRes = await fetch("/api/overview");
+  const ov = await ovRes.json();
+  replayModeActive = !!ov.replay_mode;
+  if (replayModeActive) {
+    document.getElementById("mode-pill").textContent = "REPLAY";
+    document.getElementById("mode-pill").className = "pill accent";
+    document.getElementById("live-lock-pill").textContent = "NO EXECUTION";
+    document.getElementById("live-lock-pill").className = "pill good";
+    document.getElementById("as-of").textContent = "Finished historical result · display only";
+    document.getElementById("replay-banner").classList.remove("hidden");
+    document.querySelector("header .controls").classList.add("hidden");
+    document.querySelectorAll("nav button").forEach((button) => {
+      const visible = button.dataset.tab === "replay";
+      button.classList.toggle("hidden", !visible);
+      button.classList.toggle("active", visible);
+    });
+    ["overview", "rd", "sleeves", "research", "income", "desk", "replay"].forEach((tab) => {
+      document.getElementById(`tab-${tab}`).classList.toggle("hidden", tab !== "replay");
+    });
+    const replayRes = await fetch("/api/replay/phase2a");
+    if (!replayRes.ok) throw new Error("Staged REPLAY data unavailable");
+    renderReplayView(await replayRes.json());
+    return;
+  }
+
+  const [slRes, incRes, govRes, rdRes] = await Promise.all([
     fetch("/api/sleeves"),
     fetch("/api/income"),
     fetch("/api/governor-events"),
     fetch("/api/rd/hypotheses"),
   ]);
-  const ov = await ovRes.json();
   const sl = await slRes.json();
   const inc = await incRes.json();
   const gov = await govRes.json();
   const rd = await rdRes.json();
 
   demoModeActive = !!ov.demo_mode;
+  document.querySelector('nav button[data-tab="replay"]').classList.toggle("hidden", demoModeActive);
   document.getElementById("mode-pill").textContent = demoModeActive ? "DEMO · SIMULATED" : ov.execution_mode.toUpperCase();
   document.getElementById("mode-pill").className = demoModeActive ? "pill warn" : "pill accent";
   document.getElementById("live-lock-pill").textContent = demoModeActive ? "BROKER DISABLED" : (ov.allow_live_trading ? "LIVE UNLOCKED" : "LIVE LOCKED");

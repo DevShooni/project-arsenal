@@ -52,6 +52,22 @@ header {
   font-weight: 800;
   letter-spacing: 0.035em;
 }
+.replay-banner {
+  flex: 1 0 100%;
+  border: 1px solid rgba(56,189,248,0.65);
+  border-radius: 7px;
+  padding: 8px 12px;
+  color: #7dd3fc;
+  background: rgba(12,74,110,0.34);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+}
+.replay-warning { border-color: rgba(56,189,248,0.55); }
+.replay-warning p { margin: 8px 0 0; color: var(--muted); }
+.replay-kpis .kpi-val { font-size: 1.3rem; }
+#replay-equity-chart { width: 100%; min-height: 190px; display: block; }
+.replay-source { border-style: dashed; }
 
 .pill {
   display: inline-flex;

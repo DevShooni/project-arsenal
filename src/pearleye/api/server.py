@@ -43,11 +43,15 @@ class PearleyeAppContext:
         orchestrator: PortfolioOrchestrator,
         demo_mode: bool = False,
         demo_manifest: Optional[Dict[str, Any]] = None,
+        replay_mode: bool = False,
+        replay_numbers: Optional[Dict[str, Any]] = None,
     ) -> None:
         self.repo = repo
         self.orchestrator = orchestrator
         self.demo_mode = demo_mode
         self.demo_manifest = demo_manifest or {}
+        self.replay_mode = replay_mode
+        self.replay_numbers = replay_numbers
 
 
 def build_overview_payload(ctx: PearleyeAppContext) -> Dict[str, Any]:
@@ -106,6 +110,11 @@ def build_overview_payload(ctx: PearleyeAppContext) -> Dict[str, Any]:
             "SYNTHETIC INPUTS · SIMULATED FILLS · NO BROKER · NO RESEARCH VERDICT · "
             "K1–K7 NOT WIRED · VOL IS AN SPY PROXY"
             if ctx.demo_mode else None
+        ),
+        "replay_mode": ctx.replay_mode,
+        "replay_notice": (
+            "HISTORICAL FINISHED BACKTEST · NOT LIVE · NOT PAPER · NO RUNNING BOOK · NO NEW RESULT"
+            if ctx.replay_mode else None
         ),
         "portfolio": portfolio,
         "income": {
@@ -179,6 +188,33 @@ def make_handler(ctx: PearleyeAppContext):
                     'id="stress-btn" class="btn warn hidden"',
                 )
                 body = page.encode("utf-8")
+            elif ctx.replay_mode and filename == "index.html":
+                page = body.decode("utf-8")
+                page = page.replace(
+                    'id="mode-pill" class="pill accent">SIMULATED',
+                    'id="mode-pill" class="pill accent">REPLAY',
+                )
+                page = page.replace(
+                    'id="live-lock-pill" class="pill good">LIVE LOCKED',
+                    'id="live-lock-pill" class="pill good">NO EXECUTION',
+                )
+                page = page.replace('class="replay-banner hidden"', 'class="replay-banner"')
+                page = page.replace(
+                    'id="tick-btn" class="btn primary"',
+                    'id="tick-btn" class="btn primary hidden"',
+                )
+                page = page.replace(
+                    'id="stress-btn" class="btn warn"',
+                    'id="stress-btn" class="btn warn hidden"',
+                )
+                page = page.replace('<div class="controls">', '<div class="controls hidden">')
+                page = page.replace('<button data-tab="overview">', '<button class="hidden" data-tab="overview">')
+                for tab in ("rd", "sleeves", "research", "income", "desk"):
+                    page = page.replace(f'<button data-tab="{tab}">', f'<button class="hidden" data-tab="{tab}">')
+                page = page.replace('<button class="active" data-tab="overview">', '<button class="hidden" data-tab="overview">')
+                page = page.replace('<section id="tab-overview">', '<section id="tab-overview" class="hidden">')
+                page = page.replace('<section id="tab-replay" class="hidden">', '<section id="tab-replay">')
+                body = page.encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", mime)
             self.send_header("Content-Length", str(len(body)))
@@ -209,6 +245,20 @@ def make_handler(ctx: PearleyeAppContext):
 
             if path == "/api/overview":
                 self._send_json(HTTPStatus.OK, build_overview_payload(ctx))
+                return
+
+            if path == "/api/replay/phase2a":
+                if ctx.demo_mode or ctx.replay_numbers is None:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": "Replay display is unavailable in this profile."})
+                    return
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "display_label": "REPLAY — HISTORICAL FINISHED BACKTEST",
+                        "source_path": "imports/muse_source_bundle/paper_engine/phase2a_rerun_numbers.json",
+                        "numbers": ctx.replay_numbers,
+                    },
+                )
                 return
 
             if path == "/api/sleeves":
@@ -277,10 +327,10 @@ def make_handler(ctx: PearleyeAppContext):
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
-            if ctx.demo_mode:
+            if ctx.demo_mode or ctx.replay_mode:
                 self._send_json(
                     HTTPStatus.FORBIDDEN,
-                    {"error": "DEMO dashboard is read-only; research and portfolio writes are disabled."},
+                    {"error": "DEMO/REPLAY dashboard is read-only; research and portfolio writes are disabled."},
                 )
                 return
             try:

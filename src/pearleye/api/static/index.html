@@ -23,6 +23,9 @@
       <div id="demo-banner" class="demo-banner hidden">
         DEMO — PLUMBING ONLY · SYNTHETIC INPUTS · SIMULATED FILLS · NO BROKER · NO RESEARCH VERDICT
       </div>
+      <div id="replay-banner" class="replay-banner hidden">
+        REPLAY — HISTORICAL FINISHED BACKTEST · NOT LIVE · NO RUNNING BOOK · NO NEW RESULT
+      </div>
   </header>
 
   <nav>
@@ -32,6 +35,7 @@
     <button data-tab="research">Testing Ledger</button>
     <button data-tab="income">Income, Fills &amp; Governors</button>
     <button data-tab="desk">Director Desk</button>
+    <button data-tab="replay">REPLAY — Phase 2A</button>
   </nav>
 
   <main>
@@ -117,6 +121,59 @@
             </table>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FINISHED HISTORICAL REPLAY -->
+    <section id="tab-replay" class="hidden">
+      <div class="card replay-warning">
+        <div class="section-header">
+          <h2 class="section-title">REPLAY — Phase 2A Re-run</h2>
+          <span class="pill accent">HISTORICAL · FINISHED · DISPLAY ONLY</span>
+        </div>
+        <p>This is a historical replay of a finished backtest. It is not live activity, a running book, or a new result.</p>
+        <p id="replay-window" class="kpi-sub">Loading staged window…</p>
+      </div>
+
+      <div class="grid replay-kpis">
+        <div class="card"><div class="kpi-label">Book Total Return</div><div class="kpi-val" id="replay-book-return">—</div></div>
+        <div class="card"><div class="kpi-label">RSP Total Return</div><div class="kpi-val" id="replay-benchmark-return">—</div><div class="kpi-sub">Staged benchmark result</div></div>
+        <div class="card"><div class="kpi-label">Monthly t</div><div class="kpi-val" id="replay-monthly-t">—</div></div>
+        <div class="card"><div class="kpi-label">Maximum Drawdown</div><div class="kpi-val" id="replay-max-dd">—</div></div>
+        <div class="card"><div class="kpi-label">Core Verdict</div><div class="kpi-val neg" id="replay-core-verdict">—</div></div>
+        <div class="card"><div class="kpi-label">Placebo Disposition</div><div class="kpi-val neg" id="replay-placebo">—</div><div class="kpi-sub" id="replay-placebo-detail"></div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header"><h2 class="section-title">Staged Book Equity Curve</h2><span class="pill accent">RAW STAGED POINTS</span></div>
+          <svg id="replay-equity-chart" viewBox="0 0 640 190" role="img" aria-label="Staged historical book equity curve"></svg>
+          <div class="kpi-sub">RSP equity path is not included in the staged numbers file; no benchmark curve is synthesized.</div>
+        </div>
+        <div class="card">
+          <div class="section-header"><h2 class="section-title">Historical K3 / K4 Events</h2><span class="pill accent">STAGED COUNTS</span></div>
+          <div class="grid replay-kpis">
+            <div><div class="kpi-label">K3 Releases</div><div class="kpi-val" id="replay-k3-releases">—</div></div>
+            <div><div class="kpi-label">K4 Releases</div><div class="kpi-val" id="replay-k4-releases">—</div></div>
+          </div>
+          <p id="replay-end-state" class="kpi-sub"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header"><h2 class="section-title">Leg Results</h2><span class="pill accent">STAGED VALUES</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Leg</th><th class="num">Total Return</th><th class="num">Monthly t</th><th class="num">Max Drawdown</th></tr></thead>
+            <tbody id="replay-legs-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card replay-source">
+        <div class="kpi-label">Source</div>
+        <div id="replay-source-path" class="kpi-sub">imports/muse_source_bundle/paper_engine/phase2a_rerun_numbers.json</div>
+        <div class="kpi-sub">All values are displayed from this staged file. No metrics or benchmark path are recomputed.</div>
       </div>
     </section>
 
