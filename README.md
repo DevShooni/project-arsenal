@@ -1,4 +1,4 @@
-# Pearleye — Passive-Income Quant Orchestrator & Research Core
+# Pearleye — Quant Orchestrator & Research Core
 
 Pearleye is a modular multi-strategy portfolio orchestrator, risk governor, and research gate platform designed to manage an individual portfolio for risk-adjusted passive income.
 
