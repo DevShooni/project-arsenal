@@ -510,7 +510,7 @@ document.getElementById("rd-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const fd = new FormData(ev.target);
   const payload = Object.fromEntries(fd.entries());
-  payload.expected_trades = Number(payload.expected_trades || 150);
+  payload.expected_trades = Number(payload.expected_trades || 0);
   payload.expected_monthly_cycles = Number(payload.expected_monthly_cycles || 0);
   payload.tail_bounds_defined = payload.tail_bounds_defined === "on";
   const res = await fetch("/api/rd/hypotheses", {

@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS rd_hypotheses (
     payer_mechanism TEXT NOT NULL,
     data_route TEXT NOT NULL,
     guardrail TEXT NOT NULL,
-    expected_trades INTEGER NOT NULL DEFAULT 150,
+    expected_trades INTEGER NOT NULL DEFAULT 0,
     expected_monthly_cycles INTEGER NOT NULL DEFAULT 0,
     tail_bounds_defined INTEGER NOT NULL DEFAULT 0,
     cost_model TEXT NOT NULL,

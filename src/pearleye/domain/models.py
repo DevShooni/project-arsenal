@@ -150,7 +150,7 @@ class RDHypothesis:
     payer_mechanism: str
     data_route: str
     guardrail: str
-    expected_trades: int = 150
+    expected_trades: int = 0
     expected_monthly_cycles: int = 0
     tail_bounds_defined: bool = False
     cost_model: str = "0.05% RT (equities) / 0.10% RT (crypto spot)"

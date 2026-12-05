@@ -111,7 +111,7 @@ Phase 2C is a separately authorized validation stage after D3. It is not Stage 6
 
 ### Entry prerequisites
 
-- Human-approved broker-paper-use record names the exact approved book/sleeves, IBKR paper environment/account, instrument and order scope, operator, start/end window, risk limits, kill authority, and expiry. This approval is distinct from all other four approvals.
+- Human-approved broker-paper-use record names the exact approved book/sleeves, Alpaca paper environment/account, instrument and order scope, operator, start/end window, risk limits, kill authority, and expiry. This approval is distinct from all other four approvals.
 - Stage 6/paper-readiness evidence and required research/admission/sleeve-promotion records exist for the intended candidate scope. A demo or failed strategy is not promoted by Phase 2C.
 - Adapter, environment verification, credential reference handling, idempotency/retry, cancel/unknown-order behavior, options support, and account reconciliation have been reviewed. Unknown options capability means no options order.
 - Simulated/replay baseline, declared cost assumptions, instrument-specific fill-quality tolerance, freshness/calendar rules, K3/K4 semantics, operational logs, and escalation contacts are frozen before the run.
