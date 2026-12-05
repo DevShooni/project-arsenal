@@ -1,6 +1,6 @@
 # Stage 0 Power Evidence Standard — Gate v3
 
-**Status:** Approved by the owner as version **v1.0** on 2026-12-04; effective 2026-12-04. Gate v3 is ratified and effective 2026-12-04. This standard applies prospectively. No historical re-score or canonical-index change is authorized by this approval.
+**Status:** Version **v1.1**, amended with owner approval on 2026-12-04; effective 2026-12-04. The v1.0 approval remains in force. Gate v3 is ratified and effective 2026-12-04. This standard applies prospectively. No historical re-score or canonical-index change is authorized by this approval.
 
 ## 1. Purpose and settled floor
 
@@ -23,7 +23,7 @@ The Stage 3 curriculum also requires episode clustering on the pooled cross-tick
 
 Before Stage 3, Stage 2 freezes the episode mapping rule, eligible observation unit, return normalization, ticker/underlying identity, and temporal block horizon. The Stage 3 computation uses the complete point-in-time-validated trade list and its linked source, panel, run, and cost artifacts. Use net trade returns normalized by the pre-registered capital or risk unit, so a position-size change cannot silently change the sample unit.
 
-For each observation, retain `entry_time`, `exit_time`, ticker/underlying, instrument, net return, notional/risk weight, and the D2 episode/date/week IDs. Record both the raw trade count `n_raw` and the number of distinct Ruler v2 simultaneous-exposure episodes. Do not split a shared same-date cross-ticker episode. A single trade may belong to overlapping exposure sets; preserve those memberships for the dependence calculation instead of forcing a transitive connected-component merge.
+For each observation, retain `entry_time`, `exit_time`, ticker/underlying, instrument, net return, notional/risk weight, and the D2 episode/date/week IDs. Record both the raw trade count `n_raw` and the number of distinct Ruler v2 simultaneous-exposure episodes. Do not split a shared same-date cross-ticker episode. **v1.1 CR2 episode-cluster assignment:** a trade's CR2 episode cluster is the maximal simultaneous set at its entry (all trades simultaneously open on its entry date); each trade is assigned to exactly one such cluster, keyed by that entry set. Overlapping episode sets across the remainder of a trade's life are captured by the moving-block bootstrap, not by the CR2 episode dimension. This is a definitional clarification; it does not change the estimator, thresholds, or the 150/60 floor.
 
 ### 3.2 Variance-based effective count
 
@@ -97,12 +97,12 @@ Only `MET_EFFECTIVE_EPISODES` or `MET_MONTHLY_CYCLES` map to the gate-v3 `VERIFI
 
 ## 6. Approval, effective version, and historical boundary
 
-Gate v3 was ratified effective 2026-12-04. The owner approved this Stage 0 measurement standard as **version v1.0** on 2026-12-04, effective 2026-12-04. New counted evaluations may use v1.0 prospectively when their required evidence and preregistered loss budgets are complete and valid; missing or invalid evidence remains `NOT_VERIFIED` under §5.
+Gate v3 was ratified effective 2026-12-04. The owner approved this Stage 0 measurement standard as **version v1.0** on 2026-12-04, effective 2026-12-04, and approved the entry-episode clarification as **version v1.1** on 2026-12-04, effective the same day. New counted evaluations may use v1.1 prospectively when their required evidence and preregistered loss budgets are complete and valid; missing or invalid evidence remains `NOT_VERIFIED` under §5.
 
 After approval, apply the version prospectively to new counted evaluations. Existing Ruler v2 records, verdicts, grades, gate tallies, and canonical-index entries remain exactly as recorded. Do not re-score or migrate historical outcomes under this standard.
 
 ## 7. Owner decisions still required
 
-Version v1.0 is approved as of 2026-12-04. Each hypothesis must still preregister its loss-budget source and values before Stage 3; those run-specific budgets are evaluated under §4.2. Any change to the settled 150/60 floor requires a separate policy decision; this standard makes none.
+Version v1.1 is approved as of 2026-12-04; the v1.0 approval stands. Each hypothesis must still preregister its loss-budget source and values before Stage 3; those run-specific budgets are evaluated under §4.2. Any change to the settled 150/60 floor requires a separate policy decision; this standard makes none.
 
 No code, tests, backtests, replays, data fetches, broker interactions, trades, historical changes, re-scoring, or canonical-index edits were performed for AG-013.
