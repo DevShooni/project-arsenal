@@ -1,6 +1,13 @@
-"""Bootstrap script: initializes Pearleye DB, imports Muse gemini_app_data bundle, and runs sample ticks."""
+"""Seed an isolated DEMO database with the committed research bundle and synthetic ticks."""
 
+from __future__ import annotations
+
+import argparse
+import json
+import os
 import sys
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,8 +28,59 @@ from pearleye.strategies import (
 )
 
 
-def bootstrap(db_path: Path = ROOT / "data" / "pearleye.db") -> None:
-    """Seed registry, import Muse gemini_app_data (or grades_v7 fallback), and initialize pipeline."""
+DEMO_ROOT = ROOT / "data" / "demo"
+DEFAULT_BUNDLE = ROOT / "imports" / "arsenal" / "registry"
+DEFAULT_GRADES = (
+    ROOT / "imports" / "muse_handoff" / "projects" / "ai-trading" / "arsenal"
+    / "gemini_app_data" / "grades_v9.csv"
+)
+
+
+def _checked_demo_db_path(db_path: Path) -> Path:
+    """Reject any database outside the isolated data/demo tree."""
+    resolved = db_path.resolve()
+    demo_root = DEMO_ROOT.resolve()
+    try:
+        resolved.relative_to(demo_root)
+    except ValueError as exc:
+        raise ValueError(f"DEMO database must be inside {demo_root}: {resolved}") from exc
+    if resolved == (ROOT / "data" / "pearleye.db").resolve():
+        raise ValueError("Refusing to seed the main data/pearleye.db database.")
+    return resolved
+
+
+def _import_research_bundle(repo, grades_override: Path | None) -> None:
+    if grades_override is not None:
+        grades_path = grades_override.expanduser().resolve()
+        if not grades_path.is_file():
+            raise SystemExit(f"Grades CSV not found: {grades_path}")
+        imported = import_grades_csv(repo, grades_path)
+        print(f"Imported {imported} research records from {grades_path}")
+        return
+
+    index_path = DEFAULT_BUNDLE / "tests_index.json"
+    bundle_grades = DEFAULT_BUNDLE / "grades_v9.csv"
+    if index_path.is_file() and bundle_grades.is_file():
+        counts = import_arsenal_bundle(repo, DEFAULT_BUNDLE)
+        print(f"Imported Muse bundle: {counts['tests_index']} tests_index + {counts['grades_csv']} grades_v9 rows")
+        return
+
+    if DEFAULT_GRADES.is_file():
+        imported = import_grades_csv(repo, DEFAULT_GRADES)
+        print(f"Imported {imported} research records from {DEFAULT_GRADES}")
+        return
+
+    raise SystemExit(
+        "No grades source available. Expected the committed repo-relative file "
+        f"{DEFAULT_GRADES}, a complete bundle at {DEFAULT_BUNDLE}, or "
+        "--grades PATH / PEARLEYE_GRADES_CSV."
+    )
+
+
+def bootstrap(db_path: Path, grades_path: Path | None = None) -> None:
+    """Seed the isolated DEMO database; never write to the main database."""
+    db_path = _checked_demo_db_path(db_path)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
     config = AppConfig(db_path=db_path)
     conn = init_db(config.db_path)
     repo = PearleyeRepository(conn)
@@ -42,15 +100,7 @@ def bootstrap(db_path: Path = ROOT / "data" / "pearleye.db") -> None:
             strat.definition.governor_scale = persisted.governor_scale
         repo.upsert_sleeve(strat.definition)
 
-    bundle_dir = ROOT / "imports" / "arsenal" / "registry"
-    if bundle_dir.exists():
-        counts = import_arsenal_bundle(repo, bundle_dir)
-        print(f"Imported Muse bundle: {counts['tests_index']} tests_index + {counts['grades_csv']} grades_v9 rows")
-    else:
-        grades_path = Path("/Users/maccheese/Downloads/grades_v7.csv")
-        if grades_path.exists():
-            imported = import_grades_csv(repo, grades_path)
-            print(f"Imported {imported} historical research records from {grades_path}")
+    _import_research_bundle(repo, grades_path)
 
     if not repo.list_snapshots(limit=1):
         ticks = [
@@ -137,4 +187,34 @@ def bootstrap(db_path: Path = ROOT / "data" / "pearleye.db") -> None:
 
 
 if __name__ == "__main__":
-    bootstrap()
+    parser = argparse.ArgumentParser(description="Seed Pearleye's isolated DEMO database.")
+    parser.add_argument("--demo", action="store_true", required=True,
+                        help="required: seed only an isolated data/demo database")
+    parser.add_argument("--grades", type=Path, default=os.environ.get("PEARLEYE_GRADES_CSV"),
+                        help="optional grades CSV (also available as PEARLEYE_GRADES_CSV)")
+    args = parser.parse_args()
+
+    run_id = f"seed-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
+    run_dir = DEMO_ROOT / run_id
+    run_dir.mkdir(parents=True, exist_ok=False)
+    db_path = run_dir / "pearleye_demo.db"
+    manifest_path = run_dir / "manifest.json"
+    manifest = {
+        "run_id": run_id,
+        "profile": "DEMO",
+        "execution_mode": "SIMULATED",
+        "allow_live_trading": False,
+        "db_path": str(db_path.relative_to(ROOT)),
+        "status": "RUNNING",
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    bootstrap(db_path, args.grades)
+    manifest["status"] = "COMPLETED"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    latest_path = DEMO_ROOT / "latest.json"
+    latest_path.write_text(
+        json.dumps({"manifest_path": str(manifest_path.relative_to(ROOT))}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"DEMO profile seeded: {run_id}")
+    print(f"db={db_path}")

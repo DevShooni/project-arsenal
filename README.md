@@ -14,7 +14,7 @@ Pearleye is a modular multi-strategy portfolio orchestrator, risk governor, and 
   - `importers.py`: Importers for Project Arsenal artifacts (`grades_v*.csv`, `tests_index.json`, `phase2a_replay_numbers.json`).
   - `rd_pipeline.py`: Eight ordered research stages from question through admission, with a Stage 0 power gate and a non-promotable lane for legacy stage labels. The tracker records manual attestations; it does not verify the full evidence bundle or run strategies.
 - **`imports/arsenal/`**: Curated, project-facing organization of Muse's handoff artifacts. `imports/muse_handoff/` and `imports/muse_handoff_addendum2/` retain the original extracted source trees for provenance.
-- **`execution/`**: Netted rebalance planner and `SimulatedBroker` with realistic fee/slippage accounting, idle cash yield sweep, and a hard lock preventing accidental `LIVE` execution.
+- **`execution/`**: Netted rebalance planner and `SimulatedBroker` with realistic fee/slippage accounting and idle cash yield sweep. Live execution is disabled by default and gated: it requires explicitly setting `allow_live_trading`, and the broker refuses LIVE orders while that flag is false.
 - **`orchestrator/`**: The Conductor (`PortfolioOrchestrator`) coordinating governors, strategy targets, netting, execution, and income attribution.
 - **`api/`**: Local REST API and zero-build dark monitoring UI (`http://127.0.0.1:8420`).
 
@@ -33,8 +33,8 @@ Pearleye is a modular multi-strategy portfolio orchestrator, risk governor, and 
 # Run unit tests
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 
-# Seed database (imports Downloads/grades_v7.csv if present and runs 3 simulated ticks)
-python3 scripts/seed_demo.py
+# Seed an isolated DEMO database (imports the committed Arsenal bundle and runs 3 simulated ticks)
+python3 scripts/seed_demo.py --demo
 
 # Launch monitoring dashboard + API
 python3 scripts/run_server.py
