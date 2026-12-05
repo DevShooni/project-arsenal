@@ -7,7 +7,7 @@ name = "pearleye"
 version = "0.1.0"
 description = "Multi-strategy quantitative portfolio orchestrator and research ledger for passive income."
 requires-python = ">=3.9"
-dependencies = []
+dependencies = ["pydantic>=2.0,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]

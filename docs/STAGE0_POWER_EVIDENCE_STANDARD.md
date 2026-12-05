@@ -1,6 +1,6 @@
 # Stage 0 Power Evidence Standard — Gate v3
 
-**Status:** AG-013 design proposal. Gate v3 is ratified and effective 2026-12-04. This measurement standard is proposed for owner approval and versioning before it may produce a `VERIFIED` power basis. No code, test, historical re-score, or data change is authorized here.
+**Status:** Approved by the owner as version **v1.0** on 2026-12-04; effective 2026-12-04. Gate v3 is ratified and effective 2026-12-04. This standard applies prospectively. No historical re-score or canonical-index change is authorized by this approval.
 
 ## 1. Purpose and settled floor
 
@@ -97,12 +97,12 @@ Only `MET_EFFECTIVE_EPISODES` or `MET_MONTHLY_CYCLES` map to the gate-v3 `VERIFI
 
 ## 6. Approval, effective version, and historical boundary
 
-Gate v3 was ratified effective 2026-12-04. AG-013 designs the measurement standard under that policy; it does not claim this estimator or tail bar is already owner-approved. The owner must approve and version this Stage 0 method before any run can receive a verified status under it. Until that is done, report `NOT_VERIFIED` as directed by gate v3.
+Gate v3 was ratified effective 2026-12-04. The owner approved this Stage 0 measurement standard as **version v1.0** on 2026-12-04, effective 2026-12-04. New counted evaluations may use v1.0 prospectively when their required evidence and preregistered loss budgets are complete and valid; missing or invalid evidence remains `NOT_VERIFIED` under §5.
 
 After approval, apply the version prospectively to new counted evaluations. Existing Ruler v2 records, verdicts, grades, gate tallies, and canonical-index entries remain exactly as recorded. Do not re-score or migrate historical outcomes under this standard.
 
 ## 7. Owner decisions still required
 
-The design proposes a variance-ratio effective count with multiway cluster-robust and block-bootstrap uncertainty, a one-sided 95% lower-bound acceptance test, a cycle-level effective-count test, and a one-sided 95% upper confidence bound on 97.5% ES against owner-approved loss budgets. Before implementation the owner must approve/version this standard and the loss-budget source and values. Any change to the settled 150/60 floor requires a separate policy decision; this design makes none.
+Version v1.0 is approved as of 2026-12-04. Each hypothesis must still preregister its loss-budget source and values before Stage 3; those run-specific budgets are evaluated under §4.2. Any change to the settled 150/60 floor requires a separate policy decision; this standard makes none.
 
 No code, tests, backtests, replays, data fetches, broker interactions, trades, historical changes, re-scoring, or canonical-index edits were performed for AG-013.
