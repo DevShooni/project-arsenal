@@ -1,0 +1,111 @@
+SELF-TEST (original trades_a2.csv vs published numbers.json):
+{
+ "102": {
+  "orig_per_trade_t": 1.8366,
+  "published_a2_t": 1.8366,
+  "t_matches": true,
+  "orig_compounded_pooled_ret": 0.3904,
+  "published_a2_pooled_ret": 0.3904,
+  "pooled_matches": true,
+  "orig_pooled_dollars": 3581.64,
+  "published_a2_dollars": 3581.64
+ },
+ "104": {
+  "orig_per_trade_t": 1.4161,
+  "published_a2_t": 1.4161,
+  "t_matches": true,
+  "orig_compounded_pooled_ret": 0.2145,
+  "published_a2_pooled_ret": 0.2145,
+  "pooled_matches": true,
+  "orig_pooled_dollars": 2162.4,
+  "published_a2_dollars": 2162.4
+ }
+}
+{
+ "selftest": {
+  "102": {
+   "orig_per_trade_t": 1.8366,
+   "published_a2_t": 1.8366,
+   "t_matches": true,
+   "orig_compounded_pooled_ret": 0.3904,
+   "published_a2_pooled_ret": 0.3904,
+   "pooled_matches": true,
+   "orig_pooled_dollars": 3581.64,
+   "published_a2_dollars": 3581.64
+  },
+  "104": {
+   "orig_per_trade_t": 1.4161,
+   "published_a2_t": 1.4161,
+   "t_matches": true,
+   "orig_compounded_pooled_ret": 0.2145,
+   "published_a2_pooled_ret": 0.2145,
+   "pooled_matches": true,
+   "orig_pooled_dollars": 2162.4,
+   "published_a2_dollars": 2162.4
+  }
+ },
+ "reference_long_legs_original_panel": {
+  "102": {
+   "n": 3542,
+   "net_d": 7833.67,
+   "mean_net_pct": 1.1552,
+   "t": 7.75
+  },
+  "104": {
+   "n": 5831,
+   "net_d": 9569.82,
+   "mean_net_pct": 1.3644,
+   "t": 10.74
+  }
+ },
+ "counts104": {
+  "included_rows": 80686,
+  "core_missing": 8357,
+  "price_gap": 0,
+  "label_missing": 0
+ },
+ "counts102": {
+  "included_rows": 43195,
+  "core_missing": 3480,
+  "price_gap": 0,
+  "label_missing": 0,
+  "rev_nonpos": 84,
+  "assets_nonpos": 0
+ },
+ "feat_rows_104": 72329,
+ "feat_rows_102": 39715,
+ "ey_long_leg_rebuilt": {
+  "n": 5759,
+  "net_d": 9361.71,
+  "mean_net_pct": 1.3347,
+  "t": 10.48
+ },
+ "roe_long_leg_rebuilt": {
+  "n": 3350,
+  "net_d": 8157.81,
+  "mean_net_pct": 1.2101,
+  "t": 7.86
+ },
+ "ey_pooled_a2_rebuilt": {
+  "n": 11518,
+  "pooled_dollars": 2120.81,
+  "pooled_ret_compounded": 0.2099,
+  "t": 1.38
+ },
+ "roe_pooled_a2_rebuilt": {
+  "n": 6700,
+  "pooled_dollars": 3689.04,
+  "pooled_ret_compounded": 0.4075,
+  "t": 2.22
+ },
+ "ey_long_leg_diff_vs_reference": {
+  "net_d_diff": -208.11,
+  "n_diff": -72,
+  "t_diff": -0.26
+ },
+ "roe_long_leg_diff_vs_reference": {
+  "net_d_diff": 324.14,
+  "n_diff": -192,
+  "t_diff": 0.11
+ }
+}

@@ -1,0 +1,160 @@
+[11:55:21] hist+qv loaded; config release_rule=time, benchmark=frozen RSP
+[11:55:21] base reconstructed: return 149.58% t 2.3751 DD 22.12%
+[11:55:21] P4: random books
+[11:56:07]   seed 42: book 124.47% t 1.94 DD 24.68% legs {'EY-LONG': 149.18, 'ROE-LONG': 220.86, 'VOL': 27.69}
+[11:56:23]   seed 7: book 67.36% t 1.63 DD 20.03% legs {'EY-LONG': 56.35, 'ROE-LONG': 115.18, 'VOL': 46.03}
+[11:56:40]   seed 123: book 41.09% t 1.29 DD 19.12% legs {'EY-LONG': 99.42, 'ROE-LONG': 35.85, 'VOL': -2.68}
+[11:57:01]   seed 2024: book 157.68% t 2.23 DD 26.29% legs {'EY-LONG': 212.79, 'ROE-LONG': 235.14, 'VOL': 46.02}
+[11:57:20]   seed 99: book 142.97% t 2.08 DD 25.04% legs {'EY-LONG': 158.49, 'ROE-LONG': 259.77, 'VOL': 32.84}
+[11:57:20] P4: seed-42 124.47% | 5-seed median 124.47% | 3-seed median 67.36% | real 149.58% | P4 PASS
+[11:57:20] P4 leg twins: single-leg random runs
+[11:57:35]   EY-LONG: real 267.15% vs twin 149.18% -> beats twin
+[11:57:49]   ROE-LONG: real 130.95% vs twin 220.86% -> LOSES to twin
+[11:57:49]   cross-check EY-LONG: full-random-book leg 149.18% vs single-leg twin 149.18%
+[11:57:49]   cross-check ROE-LONG: full-random-book leg 220.86% vs single-leg twin 220.86%
+[11:57:49] P5: 200 placebo perms
+[12:04:54]   perm 25/200 done
+[12:12:04]   perm 50/200 done
+[12:20:44]   perm 75/200 done
+[12:27:53]   perm 100/200 done
+[12:35:09]   perm 125/200 done
+  perm 50/200 done
+[12:20:44]   perm 75/200 done
+[12:27:53]   perm 100/200 done
+[12:35:09]   perm 125/200 done
+[12:38:27] hist+qv loaded; config release_rule=time, benchmark=frozen RSP
+[12:38:27] hist+qv loaded; config release_rule=time, benchmark=frozen RSP
+[12:38:27] base reconstructed: return 149.58% t 2.3751 DD 22.12%
+[12:38:27] base reconstructed: return 149.58% t 2.3751 DD 22.12%
+[12:38:27] P4: loaded from checkpoint
+[12:38:27] P4: loaded from checkpoint
+[12:38:27] P5: 200 placebo perms (resuming from perm 125/200)
+[12:38:27] P5: 200 placebo perms (resuming from perm 125/200)
+[12:41:37]   perm 150/200 done
+[12:41:37]   perm 150/200 done
+[12:44:38]   perm 175/200 done
+[12:44:38]   perm 175/200 done
+[12:47:44]   perm 200/200 done
+[12:47:44]   perm 200/200 done
+[12:47:44] P5: median placebo return 105.28% (real 149.58%; V-2 threshold 74.79%) | t>=2.0 in 91/200 perms (share 0.455; V-3 threshold 0.05) | V-2 FIRES V-3 FIRES | P5 VOIDED
+[12:47:44] P5: median placebo return 105.28% (real 149.58%; V-2 threshold 74.79%) | t>=2.0 in 91/200 perms (share 0.455; V-3 threshold 0.05) | V-2 FIRES V-3 FIRES | P5 VOIDED
+[12:47:44] P7: fragility
+[12:47:44] P7: fragility
+[12:48:30]   V1_cost_stress: flips=False {'book_return_pct': 134.76}
+[12:48:30]   V1_cost_stress: flips=False {'book_return_pct': 134.76}
+[12:48:30]   V2_half_costs: flips=False {'book_return_pct': 151.35}
+[12:48:30]   V2_half_costs: flips=False {'book_return_pct': 151.35}
+[12:48:30]   V3_dd_bar_25: flips=False {'book_return_pct': 149.58, 'k1_latched': False}
+[12:48:30]   V3_dd_bar_25: flips=False {'book_return_pct': 149.58, 'k1_latched': False}
+[12:48:30]   V4_tight_concentration: flips=False {'concentration': {'month_share_pct': 5.3, 'quarter_share_pct': 8.52}}
+[12:48:30]   V4_tight_concentration: flips=False {'concentration': {'month_share_pct': 5.3, 'quarter_share_pct': 8.52}}
+[12:48:30]   V5_blocks_6: flips=False {'n_positive': 5, 'block_returns': [6.11, 29.03, 20.55, 40.66, -9.21, 18.4]}
+[12:48:30]   V5_blocks_6: flips=False {'n_positive': 5, 'block_returns': [6.11, 29.03, 20.55, 40.66, -9.21, 18.4]}
+[12:48:30]   V6_random_median_42_7_123: flips=False {'median_random_return_pct': 67.36, 'random_returns_pct': [41.09, 67.36, 124.47]}
+[12:48:30]   V6_random_median_42_7_123: flips=False {'median_random_return_pct': 67.36, 'random_returns_pct': [41.09, 67.36, 124.47]}
+[12:48:30] P7: F = 0
+[12:48:30] P7: F = 0
+[12:48:30] R1 ablation: full run with R1 disabled
+[12:48:30] R1 ablation: full run with R1 disabled
+[12:48:37]   R1 OFF: book 154.86% t 2.45 DD 21.10% | VOL entries 272 (real run: 258) realised $17,237.80 (real run: $11,960.20)
+[12:48:37]   R1 OFF: book 154.86% t 2.45 DD 21.10% | VOL entries 272 (real run: 258) realised $17,237.80 (real run: $11,960.20)
+[12:48:37] DONE in 610s — numbers.json + report updated
+[12:48:37] DONE in 610s — numbers.json + report updated
+{
+  "p4_seed42_pct": 124.47,
+  "p4_median5_pct": 124.47,
+  "p4_median3_pct": 67.36,
+  "p4_pass": true,
+  "twins": {
+    "EY-LONG": {
+      "twin_return_pct": 149.18,
+      "real_return_pct": 267.15,
+      "beats_twin": true
+    },
+    "ROE-LONG": {
+      "twin_return_pct": 220.86,
+      "real_return_pct": 130.95,
+      "beats_twin": false
+    }
+  },
+  "p5_median_pct": 105.28,
+  "p5_t_share": 0.455,
+  "p5_v2": true,
+  "p5_v3": true,
+  "p5_clean": false,
+  "p7_F": 0,
+  "fragility": {
+    "V1_cost_stress": {
+      "flips_verdict": false,
+      "book_return_pct": 134.76
+    },
+    "V2_half_costs": {
+      "flips_verdict": false,
+      "book_return_pct": 151.35
+    },
+    "V3_dd_bar_25": {
+      "flips_verdict": false,
+      "book_return_pct": 149.58,
+      "k1_latched": false
+    },
+    "V4_tight_concentration": {
+      "flips_verdict": false,
+      "concentration": {
+        "month_share_pct": 5.3,
+        "quarter_share_pct": 8.52
+      }
+    },
+    "V5_blocks_6": {
+      "flips_verdict": false,
+      "n_positive": 5,
+      "block_returns": [
+        6.11,
+        29.03,
+        20.55,
+        40.66,
+        -9.21,
+        18.4
+      ]
+    },
+    "V6_random_median_42_7_123": {
+      "flips_verdict": false,
+      "median_random_return_pct": 67.36,
+      "random_returns_pct": [
+        41.09,
+        67.36,
+        124.47
+      ]
+    }
+  },
+  "r1_off": {
+    "book_return_pct": 154.86,
+    "monthly_t": 2.4523,
+    "max_drawdown_pct": 21.1,
+    "k1_latched": false,
+    "k4_stood_down": [
+      "ROE-LONG"
+    ],
+    "legs": {
+      "EY-LONG": {
+        "total_return_pct": 267.15,
+        "monthly_t": 2.4305,
+        "final_equity": 128444.25
+      },
+      "ROE-LONG": {
+        "total_return_pct": 130.95,
+        "monthly_t": 2.4096,
+        "final_equity": 80794.27
+      },
+      "VOL": {
+        "total_return_pct": 57.46,
+        "monthly_t": 1.4041,
+        "final_equity": 47237.8
+      }
+    },
+    "vol_entries": 272,
+    "vol_settlements": 272,
+    "vol_realised_pnl": 17237.8,
+    "vol_max_loss_hits": 12,
+    "r1_skips": 0
+  }
+}

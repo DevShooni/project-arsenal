@@ -28,6 +28,7 @@
     <button data-tab="sleeves">Algos &amp; Sleeves</button>
     <button data-tab="research">Testing Ledger</button>
     <button data-tab="income">Income, Fills &amp; Governors</button>
+    <button data-tab="desk">Director Desk</button>
   </nav>
 
   <main>
@@ -314,6 +315,91 @@
             </thead>
             <tbody id="fills-body"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTOR DESK -->
+    <section id="tab-desk" class="hidden">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">Next look</h2>
+          <span class="kpi-sub">Read-only. Grade B is a queue, and admission stays a separate approval.</span>
+        </div>
+        <p id="desk-headline" class="kpi-sub">Loading...</p>
+        <div id="desk-items"></div>
+        <div class="kpi-sub" style="margin-top:12px;">Closed families, already blocked:</div>
+        <div id="desk-closed" class="chip-row"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Ruler worksheet</h2>
+            <button id="ruler-example-btn" class="btn" type="button">Fill a passing example</button>
+          </div>
+          <p class="kpi-sub">Scratch calculation. Nothing is saved, graded, or admitted.</p>
+          <form id="ruler-form">
+            <div class="field" style="margin-bottom:10px;">
+              <label for="ruler-returns">Per-trade net returns (%)</label>
+              <textarea id="ruler-returns" name="per_trade_net_returns_pct" rows="3" placeholder="0.4, 1.1, -0.2, ..."></textarea>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="ruler-pnls">Per-trade net PnL (same length)</label>
+              <textarea id="ruler-pnls" name="per_trade_net_pnl" rows="3" placeholder="4, 11, -2, ..."></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="ruler-pooled">Pooled return %</label><input id="ruler-pooled" name="pooled_return_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-random">Seed-42 random return %</label><input id="ruler-random" name="random_seed42_return_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-bench">Benchmark return %</label><input id="ruler-bench" name="benchmark_return_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-gross">Avg gross % / trade</label><input id="ruler-gross" name="avg_gross_pct_per_trade" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-cost">Cost assumption %</label><input id="ruler-cost" name="cost_assumption_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-dd">Max drawdown %</label><input id="ruler-dd" name="max_drawdown_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-pos">Positive blocks</label><input id="ruler-pos" name="positive_blocks" type="number" step="1" required /></div>
+              <div class="field"><label for="ruler-blocks">Total blocks</label><input id="ruler-blocks" name="total_blocks" type="number" step="1" required /></div>
+              <div class="field"><label for="ruler-month">Month-close share %</label><input id="ruler-month" name="month_close_share_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-quarter">Quarter-close share %</label><input id="ruler-quarter" name="quarter_close_share_pct" type="number" step="any" required /></div>
+              <div class="field"><label for="ruler-protocol">Protocol</label>
+                <select id="ruler-protocol" name="protocol"><option value="W">W (15% DD, 5 of 9)</option><option value="B">B (20% DD, all folds)</option></select>
+              </div>
+              <div class="field"><label for="ruler-capital">Capital</label><input id="ruler-capital" name="capital" type="number" step="any" value="10000" /></div>
+              <div class="field"><label for="ruler-placebo-med">Placebo median return % (optional)</label><input id="ruler-placebo-med" name="placebo_median_return_pct" type="number" step="any" /></div>
+              <div class="field"><label for="ruler-placebo-share">Placebo share with t ≥ 2 (optional)</label><input id="ruler-placebo-share" name="placebo_t_ge_2_share" type="number" step="any" /></div>
+              <div class="field"><label for="ruler-fragility">Fragility count</label><input id="ruler-fragility" name="fragility_count" type="number" step="1" value="0" /></div>
+            </div>
+            <button class="btn primary" type="submit">Score scratch</button>
+          </form>
+          <div id="ruler-result"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">Governor dry-run</h2>
+          </div>
+          <p class="kpi-sub">Throwaway walk of the current tick-based governor. The portfolio does not move.</p>
+          <form id="governor-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="gov-start">Start state</label>
+                <select id="gov-start" name="start_state">
+                  <option value="normal">normal (100%)</option>
+                  <option value="throttled">throttled (50%)</option>
+                  <option value="stand_down">stand_down (0%)</option>
+                  <option value="recovering">recovering</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="gov-steps">Ticks, one per line: drawdown %, lag pp</label>
+              <textarea id="gov-steps" rows="6" placeholder="12, 0&#10;20, 0&#10;4, 1&#10;4, 1">12, 0
+20, 0
+4, 1
+4, 1</textarea>
+            </div>
+            <button class="btn primary" type="submit">Walk governor</button>
+          </form>
+          <p id="gov-note" class="kpi-sub"></p>
+          <div id="gov-result"></div>
         </div>
       </div>
     </section>

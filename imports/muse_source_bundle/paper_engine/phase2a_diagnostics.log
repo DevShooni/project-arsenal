@@ -1,0 +1,68 @@
+[07:24:31] hist+qv loaded
+[07:24:31] base reconstructed: return 58.10% t 1.6849 DD 18.01%
+[07:24:31] P4: random books
+[07:24:51]   seed 42: book 90.11% t 1.86 DD 24.44% legs {'EY-LONG': 65.5, 'ROE-LONG': 203.44, 'VOL': 10.93}
+[07:24:56]   seed 7: book 25.80% t 1.34 DD 10.22% legs {'EY-LONG': 30.14, 'ROE-LONG': 36.48, 'VOL': 18.23}
+[07:25:01]   seed 123: book 29.64% t 1.10 DD 18.10% legs {'EY-LONG': 49.74, 'ROE-LONG': 35.1, 'VOL': 14.11}
+[07:25:08]   seed 2024: book 69.09% t 1.50 DD 26.29% legs {'EY-LONG': 71.39, 'ROE-LONG': 115.12, 'VOL': 33.69}
+[07:25:15]   seed 99: book 49.60% t 1.62 DD 13.25% legs {'EY-LONG': 80.68, 'ROE-LONG': 45.01, 'VOL': 33.87}
+[07:25:15] P4: seed-42 90.11% | 5-seed median 49.60% | 3-seed median 29.64% | real 58.10% | P4 FAIL
+[07:25:15] P4 leg twins: single-leg random runs
+[07:26:23] hist+qv loaded
+[07:26:23] base reconstructed: return 58.10% t 1.6849 DD 18.01%
+[07:26:23] P4: random books
+[07:26:41]   seed 42: book 90.11% t 1.86 DD 24.44% legs {'EY-LONG': 65.5, 'ROE-LONG': 203.44, 'VOL': 10.93}
+[07:26:45]   seed 7: book 25.80% t 1.34 DD 10.22% legs {'EY-LONG': 30.14, 'ROE-LONG': 36.48, 'VOL': 18.23}
+[07:26:51]   seed 123: book 29.64% t 1.10 DD 18.10% legs {'EY-LONG': 49.74, 'ROE-LONG': 35.1, 'VOL': 14.11}
+[07:26:58]   seed 2024: book 69.09% t 1.50 DD 26.29% legs {'EY-LONG': 71.39, 'ROE-LONG': 115.12, 'VOL': 33.69}
+[07:27:05]   seed 99: book 49.60% t 1.62 DD 13.25% legs {'EY-LONG': 80.68, 'ROE-LONG': 45.01, 'VOL': 33.87}
+[07:27:05] P4: seed-42 90.11% | 5-seed median 49.60% | 3-seed median 29.64% | real 58.10% | P4 FAIL
+[07:27:05] P4 leg twins: single-leg random runs
+[07:28:13] hist+qv loaded
+[07:28:13] base reconstructed: return 58.10% t 1.6849 DD 18.01%
+[07:28:13] P4: random books
+[07:28:31]   seed 42: book 90.11% t 1.86 DD 24.44% legs {'EY-LONG': 65.5, 'ROE-LONG': 203.44, 'VOL': 10.93}
+[07:28:36]   seed 7: book 25.80% t 1.34 DD 10.22% legs {'EY-LONG': 30.14, 'ROE-LONG': 36.48, 'VOL': 18.23}
+[07:28:41]   seed 123: book 29.64% t 1.10 DD 18.10% legs {'EY-LONG': 49.74, 'ROE-LONG': 35.1, 'VOL': 14.11}
+[07:28:48]   seed 2024: book 69.09% t 1.50 DD 26.29% legs {'EY-LONG': 71.39, 'ROE-LONG': 115.12, 'VOL': 33.69}
+[07:28:55]   seed 99: book 49.60% t 1.62 DD 13.25% legs {'EY-LONG': 80.68, 'ROE-LONG': 45.01, 'VOL': 33.87}
+[07:28:55] P4: seed-42 90.11% | 5-seed median 49.60% | 3-seed median 29.64% | real 58.10% | P4 FAIL
+[07:28:55] P4 leg twins: single-leg random runs
+[07:30:02] hist+qv loaded
+[07:30:02] base reconstructed: return 58.10% t 1.6849 DD 18.01%
+[07:30:02] P4: random books
+[07:30:32] hist+qv loaded
+[07:30:32] base reconstructed: return 58.10% t 1.6849 DD 18.01%
+[07:30:32] P4: random books
+[07:30:51]   seed 42: book 90.11% t 1.86 DD 24.44% legs {'EY-LONG': 65.5, 'ROE-LONG': 203.44, 'VOL': 10.93}
+[07:30:55]   seed 7: book 25.80% t 1.34 DD 10.22% legs {'EY-LONG': 30.14, 'ROE-LONG': 36.48, 'VOL': 18.23}
+[07:31:00]   seed 123: book 29.64% t 1.10 DD 18.10% legs {'EY-LONG': 49.74, 'ROE-LONG': 35.1, 'VOL': 14.11}
+[07:31:07]   seed 2024: book 69.09% t 1.50 DD 26.29% legs {'EY-LONG': 71.39, 'ROE-LONG': 115.12, 'VOL': 33.69}
+[07:31:13]   seed 99: book 49.60% t 1.62 DD 13.25% legs {'EY-LONG': 80.68, 'ROE-LONG': 45.01, 'VOL': 33.87}
+[07:31:13] P4: seed-42 90.11% | 5-seed median 49.60% | 3-seed median 29.64% | real 58.10% | P4 FAIL
+[07:31:13] P4 leg twins: single-leg random runs
+[07:31:20]   EY-LONG: real 133.60% vs twin 65.50% -> beats twin
+[07:31:26]   ROE-LONG: real 11.29% vs twin 203.44% -> LOSES to twin
+[07:31:26]   cross-check EY-LONG: full-random-book leg 65.50% vs single-leg twin 65.50%
+[07:31:26]   cross-check ROE-LONG: full-random-book leg 203.44% vs single-leg twin 203.44%
+[07:31:26] P5: 200 placebo perms
+[07:33:22]   perm 25/200 done
+[07:35:16]   perm 50/200 done
+[07:37:12]   perm 75/200 done
+[07:39:06]   perm 100/200 done
+[07:41:04]   perm 125/200 done
+[07:43:03]   perm 150/200 done
+[07:45:10]   perm 175/200 done
+[07:47:17]   perm 200/200 done
+[07:47:17] P5: median placebo return 50.82% (real 58.10%; V-2 threshold 29.05%) | t>=2.0 in 42/200 perms (share 0.210; V-3 threshold 0.05) | V-2 FIRES V-3 FIRES | P5 VOIDED
+[07:47:17] P7: fragility
+[07:47:53]   V1_cost_stress: flips=False {'book_return_pct': 56.08}
+[07:47:53]   V2_half_costs: flips=False {'book_return_pct': 58.9}
+[07:47:53]   V3_dd_bar_25: flips=False {'book_return_pct': 58.1, 'k1_latched': False}
+[07:47:53]   V4_tight_concentration: flips=False {'concentration': {'month_share_pct': 7.8, 'quarter_share_pct': 12.36}}
+[07:47:53]   V5_blocks_6: flips=False {'n_positive': 4, 'block_returns': [6.11, 21.73, 11.15, 21.12, -9.09, 0.0]}
+[07:47:53]   V6_random_median_42_7_123: flips=True {'median_random_return_pct': 29.64, 'random_returns_pct': [25.8, 29.64, 90.11]}
+[07:47:53] P7: F = 1
+[07:47:53] R1 ablation: full run with R1 disabled
+[07:47:58]   R1 OFF: book 61.22% t 1.78 DD 16.86% | VOL entries 257 (real run: 248) realised $11,078.80 (real run: $7,952.20)
+[07:47:58] DONE in 1046s — numbers.json + report updated

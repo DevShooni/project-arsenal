@@ -35,7 +35,7 @@ document.querySelectorAll("nav button").forEach((btn) => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     const tab = btn.dataset.tab;
-    ["overview", "rd", "sleeves", "research", "income"].forEach((t) => {
+    ["overview", "rd", "sleeves", "research", "income", "desk"].forEach((t) => {
       document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
     });
   });
@@ -488,6 +488,137 @@ document.getElementById("copy-prompt-btn").addEventListener("click", async () =>
   } catch {
     showToast("Select and copy the prompt manually", true);
   }
+});
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[ch]));
+}
+
+function rulerExample() {
+  const n = 180;
+  const returns = [];
+  const pnls = [];
+  for (let i = 0; i < n; i += 1) {
+    const ret = 0.5 + (i % 2 === 0 ? 1.0 : -0.7);
+    returns.push(ret.toFixed(4));
+    pnls.push((ret * 10).toFixed(4));
+  }
+  const pnlSum = pnls.reduce((sum, value) => sum + Number(value), 0);
+  document.getElementById("ruler-returns").value = returns.join(", ");
+  document.getElementById("ruler-pnls").value = pnls.join(", ");
+  document.getElementById("ruler-pooled").value = (pnlSum / 100).toFixed(4);
+  document.getElementById("ruler-random").value = "5";
+  document.getElementById("ruler-bench").value = "40";
+  document.getElementById("ruler-gross").value = "0.65";
+  document.getElementById("ruler-cost").value = "0.05";
+  document.getElementById("ruler-dd").value = "-9.5";
+  document.getElementById("ruler-pos").value = "7";
+  document.getElementById("ruler-blocks").value = "9";
+  document.getElementById("ruler-month").value = "12";
+  document.getElementById("ruler-quarter").value = "21";
+  document.getElementById("ruler-protocol").value = "W";
+  document.getElementById("ruler-capital").value = "10000";
+  document.getElementById("ruler-placebo-med").value = "2";
+  document.getElementById("ruler-placebo-share").value = "0.01";
+  document.getElementById("ruler-fragility").value = "0";
+}
+
+function statusPill(status) {
+  const cls = status === "PASS" || status === "INFO_PASS" ? "good" : status === "GUARDED" ? "warn" : "bad";
+  return `<span class="pill ${cls}">${esc(status)}</span>`;
+}
+
+async function loadDigest() {
+  const res = await fetch("/api/desk/digest");
+  const data = await res.json();
+  document.getElementById("desk-headline").textContent = data.headline || "";
+  const items = data.items || [];
+  document.getElementById("desk-items").innerHTML = items.length
+    ? `<div class="table-wrap"><table><thead><tr><th>Kind</th><th>ID</th><th>What to look at</th></tr></thead><tbody>${items
+        .map(
+          (item) => `<tr><td>${esc(item.kind)}</td><td><strong>${esc(item.id)}</strong></td><td>${esc(item.title)} — ${esc(item.line)}</td></tr>`
+        )
+        .join("")}</tbody></table></div>`
+    : `<p class="kpi-sub">Nothing is waiting in the open stages or the Grade B queue.</p>`;
+  document.getElementById("desk-closed").innerHTML = (data.closed_families || [])
+    .map((name) => `<span class="pill">${esc(name)}</span>`)
+    .join("");
+}
+
+document.getElementById("ruler-example-btn").addEventListener("click", rulerExample);
+
+document.getElementById("ruler-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const fd = new FormData(ev.target);
+  const payload = Object.fromEntries(fd.entries());
+  const res = await fetch("/api/desk/ruler", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  const box = document.getElementById("ruler-result");
+  if (!res.ok) {
+    box.innerHTML = `<p class="neg">${esc(data.error || "Score failed")}</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="section-header" style="margin-top:14px;">
+      <h2 class="section-title">${verdictPill(data.verdict)} ${esc(data.binding_passed)}/${esc(data.binding_total)}</h2>
+      <span class="kpi-sub">t ${fmtNum(data.t_stat, 2)} · HHI ${fmtNum(data.hhi, 3)} · scratch, not saved</span>
+    </div>
+    <p>${esc(data.plain)}</p>
+    <div class="table-wrap"><table><thead><tr><th>Check</th><th>Status</th></tr></thead><tbody>
+      ${(data.rows || []).map((row) => `<tr><td>${esc(row.label)}</td><td>${statusPill(row.status)}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${(data.notes || []).map((note) => `<p class="kpi-sub">${esc(note)}</p>`).join("")}
+  `;
+});
+
+document.getElementById("governor-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const lines = document
+    .getElementById("gov-steps")
+    .value.split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const steps = lines.map((line) => {
+    const [drawdown, lag] = line.split(",").map((part) => part.trim());
+    return { drawdown_pct: drawdown, trailing_12m_lag_pp: lag || "0" };
+  });
+  const res = await fetch("/api/desk/governor", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      start_state: document.getElementById("gov-start").value,
+      steps,
+    }),
+  });
+  const data = await res.json();
+  const box = document.getElementById("gov-result");
+  if (!res.ok) {
+    box.innerHTML = `<p class="neg">${esc(data.error || "Dry-run failed")}</p>`;
+    return;
+  }
+  document.getElementById("gov-note").textContent = data.policy_note || "";
+  box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>#</th><th>State</th><th class="num">Scale</th><th>Reason</th></tr></thead><tbody>${(
+    data.steps || []
+  )
+    .map(
+      (step) =>
+        `<tr><td>${esc(step.step)}</td><td>${govPill(step.state)}</td><td class="num">${fmtNum(step.scale * 100, 0)}%</td><td>${esc(step.reason)}</td></tr>`
+    )
+    .join("")}</tbody></table></div>`;
+});
+
+document.querySelector('nav button[data-tab="desk"]').addEventListener("click", () => {
+  loadDigest();
 });
 
 refreshAll();

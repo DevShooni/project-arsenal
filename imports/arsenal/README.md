@@ -4,8 +4,9 @@ This is Pearleye's project-facing organization of the Muse handoff artifacts. It
 
 - Addendum 1 source: imports/muse_handoff/
 - Addendum 2 source: imports/muse_handoff_addendum2/
+- Full source bundle: imports/muse_source_bundle/ (archive SHA-256 `f2cf40efa240641f7e530673f41c48f78d3de2d7d117e70514bf14c2b024ab83`; 105/105 manifest entries verified).
 
-The source archives are not overlaid into Pearleye's application code. Muse-specific files such as AGENTS.md, MEMORY.md, and the test-107 watcher remain in their source tree and are not installed as Pearleye instructions or run by this project.
+The source archives are not overlaid into Pearleye's application code. The complete Muse source bundle is now preserved at `imports/muse_source_bundle/`; its 105 manifest entries verified successfully. It includes the paper engine, QV panel sources/data, design references, historical records, and index generator. These materials are staged for review only and have not been integrated or executed. Muse-specific files such as AGENTS.md, MEMORY.md, and the test-107 watcher remain in their source tree and are not installed as Pearleye instructions or run by this project.
 
 ## Layout
 
@@ -32,7 +33,7 @@ The latest included handoff reports #107 paused at 126,910 / 148,324 fetched. It
 - arsenal_handoff_addendum.tar.gz — SHA-256 6a34a5d3686721ef98639340a912206324db34a88495b2908ac79bd020c881a4
 - arsenal_handoff_addendum2.tar.gz — SHA-256 f27c7e84cf1dcca147f23d29596540e4c2df9b6a60954b1916fce3bc02ab2a1c
 
-The foundation design was recovered from `/Users/maccheese/Downloads/foundation_design.md` and copied byte-for-byte to `design/foundation_design_2026-12-03.md`. The director confirms the full handoff archive contains the paper-engine, QV-panel, index-generator, and foundation-design sources; those sources have not been extracted into the Pearleye workspace. The file currently at `/Users/maccheese/Downloads/arsenal_handoff.tar.gz` is a local duplicate of Addendum 2 by SHA-256, not the full source archive. The human owner has clarified that no Neon draft exists; Pearleye is the implementation under review.
+The foundation design was recovered from `/Users/maccheese/Downloads/foundation_design.md` and copied byte-for-byte to `design/foundation_design_2026-12-03.md`. The full source bundle is extracted under `imports/muse_source_bundle/` and remains separate from application code. It contains `paper_engine/`, `qv_panel/`, `build_tests_index.py`, and `design/foundation_design.md`; its manifest and foundation-design hash were verified. The file at `/Users/maccheese/Downloads/arsenal_handoff.tar.gz` remains a local duplicate of Addendum 2 by SHA-256, not the full source archive. The human owner has clarified that no Neon draft exists; Pearleye is the implementation under review.
 
 The archived AG-001 remains unchanged under `imports/muse_handoff_addendum2/`. Its current Pearleye-facing replacement is [`docs/assignments/AG-001-foundation-reconciliation.md`](../../docs/assignments/AG-001-foundation-reconciliation.md); the director approved the brief, and Luna completed it here without contacting another agent.
 

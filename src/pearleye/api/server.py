@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Dict
 from urllib.parse import parse_qs, urlparse
 
+from pearleye.desk import build_next_look, dry_run_governor, score_ruler_scratch
 from pearleye.domain.enums import LifecycleStage, RiskTier, Verdict
 from pearleye.domain.models import MarketSnapshot, utc_now_iso
 from pearleye.orchestrator.engine import PortfolioOrchestrator
@@ -216,6 +217,10 @@ def make_handler(ctx: PearleyeAppContext):
                 )
                 return
 
+            if path == "/api/desk/digest":
+                self._send_json(HTTPStatus.OK, build_next_look(ctx.repo))
+                return
+
             if path == "/api/rd/prompt":
                 hyp_id = qs.get("hyp_id", [None])[0]
                 if not hyp_id:
@@ -335,6 +340,24 @@ def make_handler(ctx: PearleyeAppContext):
                 hyp.updated_at = utc_now_iso()
                 ctx.repo.upsert_hypothesis(hyp)
                 self._send_json(HTTPStatus.OK, {"hypothesis": asdict(hyp)})
+                return
+
+            if path == "/api/desk/ruler":
+                try:
+                    payload = score_ruler_scratch(body)
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                self._send_json(HTTPStatus.OK, payload)
+                return
+
+            if path == "/api/desk/governor":
+                try:
+                    payload = dry_run_governor(ctx.orchestrator.config.governor, body)
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                self._send_json(HTTPStatus.OK, payload)
                 return
 
             if path == "/api/orchestrator/tick":
