@@ -25,6 +25,7 @@ Pearleye is a modular multi-strategy portfolio orchestrator, risk governor, and 
 - [Foundation Reconciliation](docs/FOUNDATION_RECONCILIATION.md): recovered 2026-12-03 design compared with the Pearleye implementation and current eight-stage method.
 - [AG-001 Foundation Reconciliation Brief](docs/assignments/AG-001-foundation-reconciliation.md): revised, design-only assignment for reviewing Pearleye's current architecture.
 - [Quant AI Assignment Template](docs/QUANT_AI_ASSIGNMENT_TEMPLATE.md): copy-paste assignment contract following the curriculum.
+- [Design Review Briefing](docs/DESIGN_REVIEW_BRIEFING.md): prioritized suggestions from the D1–D3 architecture and code review.
 
 ## Quickstart
 
