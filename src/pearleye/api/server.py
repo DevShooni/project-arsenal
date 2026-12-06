@@ -1,5 +1,6 @@
 """HTTP REST API and modular frontend dashboard server for Pearleye."""
 
+import hashlib
 import json
 from dataclasses import asdict
 from http import HTTPStatus
@@ -9,9 +10,10 @@ from typing import Any, Dict, Optional
 from urllib.parse import parse_qs, urlparse
 
 from pearleye.desk import build_next_look, dry_run_governor, score_ruler_scratch
-from pearleye.domain.enums import LifecycleStage, RiskTier, Verdict
+from pearleye.domain.enums import LifecycleStage, ResearchStage, RiskTier, Verdict
 from pearleye.domain.models import MarketSnapshot, utc_now_iso
 from pearleye.orchestrator.engine import PortfolioOrchestrator
+from pearleye.research.power.contracts import canonical_json_bytes
 from pearleye.research.rd_pipeline import (
     CLOSED_FAMILIES,
     RD_STAGES,
@@ -22,7 +24,11 @@ from pearleye.research.rd_pipeline import (
     validate_stage_transition,
 )
 from pearleye.risk.governor import SleeveRiskMetrics
-from pearleye.storage.repository import PearleyeRepository
+from pearleye.storage.repository import (
+    HypothesisStageRecord,
+    PearleyeRepository,
+    StageRecordConflictError,
+)
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -291,7 +297,14 @@ def make_handler(ctx: PearleyeAppContext):
 
             if path == "/api/rd/hypotheses":
                 stage = qs.get("stage", [None])[0] or None
-                hyps = [asdict(h) for h in ctx.repo.list_hypotheses(stage=stage)]
+                hyps = []
+                for h in ctx.repo.list_hypotheses(stage=stage):
+                    payload = asdict(h)
+                    payload["legacy_verdict"] = h.verdict.value
+                    payload["stage_records"] = [
+                        asdict(r) for r in ctx.repo.list_stage_records(hyp_id=h.hyp_id)
+                    ]
+                    hyps.append(payload)
                 self._send_json(
                     HTTPStatus.OK,
                     {
@@ -301,6 +314,15 @@ def make_handler(ctx: PearleyeAppContext):
                         "hypotheses": hyps,
                     },
                 )
+                return
+
+            if path == "/api/rd/stage_records":
+                hyp_id = qs.get("hyp_id", [None])[0] or None
+                stage = qs.get("stage", [None])[0] or None
+                records = [
+                    asdict(r) for r in ctx.repo.list_stage_records(hyp_id=hyp_id, stage=stage)
+                ]
+                self._send_json(HTTPStatus.OK, {"stage_records": records})
                 return
 
             if path == "/api/desk/digest":
@@ -432,6 +454,77 @@ def make_handler(ctx: PearleyeAppContext):
                 hyp.updated_at = utc_now_iso()
                 ctx.repo.upsert_hypothesis(hyp)
                 self._send_json(HTTPStatus.OK, {"hypothesis": asdict(hyp)})
+                return
+
+            if path == "/api/rd/stage_records":
+                try:
+                    record = HypothesisStageRecord(
+                        hyp_id=str(body["hyp_id"]).strip(),
+                        stage=str(body["stage"]).strip(),
+                        run_id=str(body["run_id"]).strip(),
+                        first_window=str(body.get("first_window") or "").strip(),
+                        pass_id=str(body["pass_id"]).strip(),
+                        preregistration_id=str(body["preregistration_id"]).strip(),
+                        attempt_id=str(body["attempt_id"]).strip(),
+                        gate_version=str(body["gate_version"]).strip(),
+                        stage_disposition=str(body["stage_disposition"]).strip(),
+                        research_verdict=(
+                            str(body["research_verdict"]).strip()
+                            if body.get("research_verdict") is not None
+                            else None
+                        ),
+                        binding_passed=int(body["binding_passed"]),
+                        binding_total=int(body["binding_total"]),
+                        gate_rows=list(body["gate_rows"]),
+                        power_status=dict(body["power_status"]),
+                        power_status_sha256=str(body["power_status_sha256"]).strip(),
+                        power_manifest_sha256=str(body["power_manifest_sha256"]).strip(),
+                        evidence_artifacts=list(body["evidence_artifacts"]),
+                        amendment_ref=str(body.get("amendment_ref") or "").strip(),
+                        created_at=str(body.get("created_at") or utc_now_iso()).strip(),
+                    )
+                except (KeyError, TypeError, ValueError) as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                if record.stage != ResearchStage.FIRST_WINDOW.value:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "AG-021 write path accepts Stage 3 ('first_window') records only"},
+                    )
+                    return
+                try:
+                    projected_hash = hashlib.sha256(canonical_json_bytes(record.power_status)).hexdigest()
+                except (TypeError, ValueError) as exc:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": f"power_status is not canonical JSON: {exc}"},
+                    )
+                    return
+                if projected_hash != record.power_status_sha256:
+                    self._send_json(
+                        HTTPStatus.BAD_REQUEST,
+                        {"error": "power_status content does not match power_status_sha256"},
+                    )
+                    return
+                try:
+                    outcome = ctx.repo.insert_stage_record(record)
+                except StageRecordConflictError as exc:
+                    self._send_json(HTTPStatus.CONFLICT, {"error": str(exc)})
+                    return
+                except ValueError as exc:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+                    return
+                if outcome == "idempotent":
+                    stored = ctx.repo.get_stage_record(
+                        record.hyp_id, record.stage, record.run_id
+                    )
+                    if stored is not None:
+                        record = stored
+                status_code = HTTPStatus.CREATED if outcome == "created" else HTTPStatus.OK
+                self._send_json(
+                    status_code,
+                    {"outcome": outcome, "stage_record": asdict(record)},
+                )
                 return
 
             if path == "/api/desk/ruler":

@@ -1,6 +1,16 @@
 """Storage package exports."""
 
 from pearleye.storage.db import connect, init_db
-from pearleye.storage.repository import PearleyeRepository
+from pearleye.storage.repository import (
+    HypothesisStageRecord,
+    PearleyeRepository,
+    StageRecordConflictError,
+)
 
-__all__ = ["PearleyeRepository", "connect", "init_db"]
+__all__ = [
+    "HypothesisStageRecord",
+    "PearleyeRepository",
+    "StageRecordConflictError",
+    "connect",
+    "init_db",
+]

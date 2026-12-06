@@ -130,6 +130,47 @@ CREATE TABLE IF NOT EXISTS rd_hypotheses (
     notes TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL
 );
+
+-- G21 Option C per-stage verdict/evidence projection.
+-- Key resolution (AG-012 vs AG-015 §6): uses AG-012's (hyp_id, stage, run_id)
+-- as the composite primary key and records first_window as a field of the
+-- Stage 3 record rather than a separate key dimension.
+CREATE TABLE IF NOT EXISTS hypothesis_stage_records (
+    hyp_id TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    run_id TEXT NOT NULL,
+    first_window TEXT NOT NULL DEFAULT '',
+    pass_id TEXT NOT NULL,
+    preregistration_id TEXT NOT NULL,
+    attempt_id TEXT NOT NULL,
+    gate_version TEXT NOT NULL,
+    stage_disposition TEXT NOT NULL,
+    research_verdict TEXT,
+    binding_passed INTEGER NOT NULL,
+    binding_total INTEGER NOT NULL,
+    gate_rows_json TEXT NOT NULL,
+    power_status_json TEXT NOT NULL,
+    power_status_sha256 TEXT NOT NULL,
+    power_manifest_sha256 TEXT NOT NULL,
+    evidence_artifacts_json TEXT NOT NULL,
+    amendment_ref TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (hyp_id, stage, run_id)
+);
+
+-- G21 rows are append-only. Corrections require a D2 amendment reference or a
+-- new D2 run identity; in-place updates and deletes are rejected by the store.
+CREATE TRIGGER IF NOT EXISTS hypothesis_stage_records_no_update
+BEFORE UPDATE ON hypothesis_stage_records
+BEGIN
+    SELECT RAISE(ABORT, 'hypothesis_stage_records is append-only; use a D2 amendment reference');
+END;
+
+CREATE TRIGGER IF NOT EXISTS hypothesis_stage_records_no_delete
+BEFORE DELETE ON hypothesis_stage_records
+BEGIN
+    SELECT RAISE(ABORT, 'hypothesis_stage_records is append-only; rows cannot be deleted');
+END;
 """
 
 

@@ -23,6 +23,10 @@ from pearleye.research.power.monthly_cycles import (
     estimate_monthly_cycles,
     monthly_multiway_cr2_variance,
 )
+from pearleye.research.power.parity import (
+    Stage3ParityResult,
+    check_stage3_record_parity,
+)
 from pearleye.research.power.status import (
     PowerVerificationResult,
     build_power_manifest,
@@ -47,9 +51,11 @@ __all__ = [
     "PowerManifestArtifact",
     "PowerStatusArtifact",
     "PowerVerificationResult",
+    "Stage3ParityResult",
     "bootstrap_es_ucb95",
     "build_power_manifest",
     "canonical_json_bytes",
+    "check_stage3_record_parity",
     "effective_count_from_variance_components",
     "estimate_effective_episodes",
     "estimate_monthly_cycles",

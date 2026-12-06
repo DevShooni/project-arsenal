@@ -1,7 +1,9 @@
 """Repository layer for reading and persisting Pearleye portfolio and research state."""
 
 import json
+import re
 import sqlite3
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from pearleye.domain.enums import (
@@ -35,6 +37,73 @@ def _int_to_bool(value: Optional[int]) -> Optional[bool]:
     if value is None:
         return None
     return bool(value)
+
+
+_SHA256_HEX = re.compile(r"^[0-9a-f]{64}$")
+STAGE_RECORD_STAGES = (
+    "first_window",
+    "placebo_fragility",
+    "second_window",
+    "paper",
+    "admission",
+)
+
+
+class StageRecordConflictError(ValueError):
+    """Raised when an occupied (hyp_id, stage, run_id) key receives different content."""
+
+
+@dataclass(frozen=True)
+class HypothesisStageRecord:
+    """Immutable G21 per-stage verdict and evidence projection record.
+
+    Key resolution (AG-012 vs AG-015 §6): keyed by (hyp_id, stage, run_id)
+    with first_window stored as a field on Stage 3 records.
+    """
+
+    hyp_id: str
+    stage: str
+    run_id: str
+    first_window: str
+    pass_id: str
+    preregistration_id: str
+    attempt_id: str
+    gate_version: str
+    stage_disposition: str
+    research_verdict: Optional[str]
+    binding_passed: int
+    binding_total: int
+    gate_rows: List[Dict[str, Any]]
+    power_status: Dict[str, Any]
+    power_status_sha256: str
+    power_manifest_sha256: str
+    evidence_artifacts: List[Dict[str, Any]]
+    amendment_ref: str = ""
+    created_at: str = field(default_factory=utc_now_iso)
+
+    def canonical_payload(self) -> Dict[str, Any]:
+        # created_at is insertion metadata, not adjudication content. It is
+        # excluded so an identical resubmission without a timestamp is idempotent.
+        return {
+            "hyp_id": self.hyp_id,
+            "stage": self.stage,
+            "run_id": self.run_id,
+            "first_window": self.first_window,
+            "pass_id": self.pass_id,
+            "preregistration_id": self.preregistration_id,
+            "attempt_id": self.attempt_id,
+            "gate_version": self.gate_version,
+            "stage_disposition": self.stage_disposition,
+            "research_verdict": self.research_verdict,
+            "binding_passed": self.binding_passed,
+            "binding_total": self.binding_total,
+            "gate_rows": self.gate_rows,
+            "power_status": self.power_status,
+            "power_status_sha256": self.power_status_sha256,
+            "power_manifest_sha256": self.power_manifest_sha256,
+            "evidence_artifacts": self.evidence_artifacts,
+            "amendment_ref": self.amendment_ref,
+        }
 
 
 class PearleyeRepository:
@@ -547,4 +616,165 @@ class PearleyeRepository:
             governor_state=GovernorState(row["governor_state"]),
             governor_scale=row["governor_scale"],
             updated_at=row["updated_at"],
+        )
+
+    def insert_stage_record(self, record: HypothesisStageRecord) -> str:
+        """Append-only insert for (hyp_id, stage, run_id); idempotent or fail-closed conflict."""
+        key = (record.hyp_id, record.stage, record.run_id)
+        if any(not item or not str(item).strip() for item in key):
+            raise ValueError("stage record requires a complete (hyp_id, stage, run_id) key")
+
+        # Occupied keys fail closed before any new row is considered.
+        existing = self.get_stage_record(record.hyp_id, record.stage, record.run_id)
+        if existing is not None:
+            if json.dumps(existing.canonical_payload(), sort_keys=True) == json.dumps(
+                record.canonical_payload(), sort_keys=True
+            ):
+                return "idempotent"
+            raise StageRecordConflictError(
+                f"conflict under occupied key ({record.hyp_id}, {record.stage}, {record.run_id})"
+            )
+
+        required = (
+            record.pass_id,
+            record.preregistration_id,
+            record.attempt_id,
+            record.gate_version,
+            record.stage_disposition,
+            record.power_status_sha256,
+            record.power_manifest_sha256,
+        )
+        if any(not item or not str(item).strip() for item in required):
+            raise ValueError("stage record requires complete D2 identity, gate_version, and artifact hashes")
+        if record.stage not in STAGE_RECORD_STAGES:
+            raise ValueError(f"unknown stage record stage {record.stage!r}")
+        if record.stage == "first_window" and not record.first_window.strip():
+            raise ValueError("Stage 3 record requires a non-empty first_window field")
+        if not _SHA256_HEX.match(record.power_status_sha256 or ""):
+            raise ValueError("power_status_sha256 must be a lowercase 64-character SHA-256 digest")
+        if not _SHA256_HEX.match(record.power_manifest_sha256 or ""):
+            raise ValueError("power_manifest_sha256 must be a lowercase 64-character SHA-256 digest")
+        if not isinstance(record.power_status, dict) or not record.power_status:
+            raise ValueError("stage record requires the run-linked power_status artifact")
+        if not isinstance(record.gate_rows, list) or len(record.gate_rows) != 9:
+            raise ValueError("stage record requires the nine-row gate evaluation")
+        for row in record.gate_rows:
+            if not isinstance(row, dict) or not str(row.get("name", "")).strip():
+                raise ValueError("each gate row requires a non-empty name")
+            if "power" in str(row.get("name", "")).lower():
+                raise ValueError("power cannot be represented as a gate row")
+            if not isinstance(row.get("passed"), bool):
+                raise ValueError("each gate row requires a boolean passed flag")
+        if record.binding_total <= 0 or not 0 <= record.binding_passed <= record.binding_total:
+            raise ValueError("binding tally must satisfy 0 <= binding_passed <= binding_total")
+        if not isinstance(record.evidence_artifacts, list) or not record.evidence_artifacts:
+            raise ValueError("stage record requires linked evidence_artifacts")
+        seen_artifact_ids = set()
+        for ref in record.evidence_artifacts:
+            if not isinstance(ref, dict) or not str(ref.get("artifact_id", "")).strip():
+                raise ValueError("each evidence artifact requires a non-empty artifact_id")
+            if not _SHA256_HEX.match(str(ref.get("sha256", ""))):
+                raise ValueError("each evidence artifact requires a lowercase 64-character SHA-256 digest")
+            artifact_id = str(ref["artifact_id"])
+            if artifact_id in seen_artifact_ids:
+                raise ValueError(f"duplicate evidence artifact reference {artifact_id!r}")
+            seen_artifact_ids.add(artifact_id)
+
+        try:
+            self.conn.execute(
+                """
+                INSERT INTO hypothesis_stage_records (
+                    hyp_id, stage, run_id, first_window, pass_id, preregistration_id,
+                    attempt_id, gate_version, stage_disposition, research_verdict,
+                    binding_passed, binding_total, gate_rows_json, power_status_json,
+                    power_status_sha256, power_manifest_sha256, evidence_artifacts_json,
+                    amendment_ref, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    record.hyp_id,
+                    record.stage,
+                    record.run_id,
+                    record.first_window,
+                    record.pass_id,
+                    record.preregistration_id,
+                    record.attempt_id,
+                    record.gate_version,
+                    record.stage_disposition,
+                    record.research_verdict,
+                    record.binding_passed,
+                    record.binding_total,
+                    json.dumps(record.gate_rows, sort_keys=True),
+                    json.dumps(record.power_status, sort_keys=True),
+                    record.power_status_sha256,
+                    record.power_manifest_sha256,
+                    json.dumps(record.evidence_artifacts, sort_keys=True),
+                    record.amendment_ref,
+                    record.created_at,
+                ),
+            )
+            self.conn.commit()
+        except sqlite3.IntegrityError as exc:
+            self.conn.rollback()
+            raise StageRecordConflictError(
+                f"conflict under occupied key ({record.hyp_id}, {record.stage}, {record.run_id})"
+            ) from exc
+        return "created"
+
+    def get_stage_record(
+        self, hyp_id: str, stage: str, run_id: str
+    ) -> Optional[HypothesisStageRecord]:
+        row = self.conn.execute(
+            """
+            SELECT * FROM hypothesis_stage_records
+            WHERE hyp_id = ? AND stage = ? AND run_id = ?
+            """,
+            (hyp_id, stage, run_id),
+        ).fetchone()
+        return self._row_to_stage_record(row) if row else None
+
+    def list_stage_records(
+        self, *, hyp_id: Optional[str] = None, stage: Optional[str] = None
+    ) -> List[HypothesisStageRecord]:
+        clauses: List[str] = []
+        params: List[Any] = []
+        if hyp_id:
+            clauses.append("hyp_id = ?")
+            params.append(hyp_id)
+        if stage:
+            clauses.append("stage = ?")
+            params.append(stage)
+        where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+        rows = self.conn.execute(
+            f"""
+            SELECT * FROM hypothesis_stage_records
+            {where}
+            ORDER BY pass_id ASC, stage ASC, run_id ASC, created_at ASC
+            """,
+            params,
+        ).fetchall()
+        return [self._row_to_stage_record(r) for r in rows]
+
+    @staticmethod
+    def _row_to_stage_record(row: sqlite3.Row) -> HypothesisStageRecord:
+        return HypothesisStageRecord(
+            hyp_id=row["hyp_id"],
+            stage=row["stage"],
+            run_id=row["run_id"],
+            first_window=row["first_window"],
+            pass_id=row["pass_id"],
+            preregistration_id=row["preregistration_id"],
+            attempt_id=row["attempt_id"],
+            gate_version=row["gate_version"],
+            stage_disposition=row["stage_disposition"],
+            research_verdict=row["research_verdict"],
+            binding_passed=row["binding_passed"],
+            binding_total=row["binding_total"],
+            gate_rows=json.loads(row["gate_rows_json"]),
+            power_status=json.loads(row["power_status_json"]),
+            power_status_sha256=row["power_status_sha256"],
+            power_manifest_sha256=row["power_manifest_sha256"],
+            evidence_artifacts=json.loads(row["evidence_artifacts_json"]),
+            amendment_ref=row["amendment_ref"],
+            created_at=row["created_at"],
         )
