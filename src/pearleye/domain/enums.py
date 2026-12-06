@@ -73,14 +73,16 @@ class ExecutionMode(str, Enum):
 
 
 class Verdict(str, Enum):
-    """Research evaluation outcomes aligned with Ruler v2."""
+    """Research evaluation outcomes aligned with Ruler v2 and Gate v3."""
 
     PASS = "PASS"
+    PASS_PROVISIONAL = "PASS_PROVISIONAL"
     PASS_FRAGILE = "PASS_FRAGILE"
     FAIL_NULL = "FAIL_NULL"
     FAIL_INCONCLUSIVE = "FAIL_INCONCLUSIVE"
     VOID_PLACEBO = "VOID_PLACEBO"
     BLOCKED = "BLOCKED"
+    NOT_EVALUABLE = "NOT_EVALUABLE"
     PENDING = "PENDING"
 
 
