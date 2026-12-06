@@ -1,0 +1,475 @@
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "description": "D2 lineage edge to an immutable artifact.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/json",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "schema_version",
+        "uri"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "CycleClusterAssignment": {
+      "additionalProperties": false,
+      "description": "Three-way CR2 cluster assignment for a complete portfolio cycle.",
+      "properties": {
+        "cycle_id": {
+          "minLength": 1,
+          "title": "Cycle Id",
+          "type": "string"
+        },
+        "calendar_cycle": {
+          "minLength": 1,
+          "title": "Calendar Cycle",
+          "type": "string"
+        },
+        "overlap_group": {
+          "minLength": 1,
+          "title": "Overlap Group",
+          "type": "string"
+        },
+        "dependence_group": {
+          "minLength": 1,
+          "title": "Dependence Group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cycle_id",
+        "calendar_cycle",
+        "overlap_group",
+        "dependence_group"
+      ],
+      "title": "CycleClusterAssignment",
+      "type": "object"
+    },
+    "CycleDependenceDiagnostics": {
+      "additionalProperties": false,
+      "description": "Autocorrelation and cluster diagnostics; non-significance is not proof.",
+      "properties": {
+        "lag1_autocorrelation": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Lag1 Autocorrelation",
+          "type": "number"
+        },
+        "ljung_box_q": {
+          "minimum": 0.0,
+          "title": "Ljung Box Q",
+          "type": "number"
+        },
+        "autocorrelation_p_value": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Autocorrelation P Value",
+          "type": "number"
+        },
+        "autocorrelation_non_significant": {
+          "title": "Autocorrelation Non Significant",
+          "type": "boolean"
+        },
+        "autocorrelation_not_proof_of_independence": {
+          "const": true,
+          "default": true,
+          "title": "Autocorrelation Not Proof Of Independence",
+          "type": "boolean"
+        },
+        "distinct_calendar_cycles": {
+          "minimum": 1,
+          "title": "Distinct Calendar Cycles",
+          "type": "integer"
+        },
+        "distinct_overlap_groups": {
+          "minimum": 1,
+          "title": "Distinct Overlap Groups",
+          "type": "integer"
+        },
+        "distinct_dependence_groups": {
+          "minimum": 1,
+          "title": "Distinct Dependence Groups",
+          "type": "integer"
+        },
+        "overlapping_cycle_count": {
+          "minimum": 0,
+          "title": "Overlapping Cycle Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lag1_autocorrelation",
+        "ljung_box_q",
+        "autocorrelation_p_value",
+        "autocorrelation_non_significant",
+        "distinct_calendar_cycles",
+        "distinct_overlap_groups",
+        "distinct_dependence_groups",
+        "overlapping_cycle_count"
+      ],
+      "title": "CycleDependenceDiagnostics",
+      "type": "object"
+    },
+    "IndependenceMemo": {
+      "additionalProperties": false,
+      "description": "Required AG-013 \u00a74.1 independence justification.",
+      "properties": {
+        "economic_reset_justification": {
+          "minLength": 1,
+          "title": "Economic Reset Justification",
+          "type": "string"
+        },
+        "cycle_boundary_treatment": {
+          "minLength": 1,
+          "title": "Cycle Boundary Treatment",
+          "type": "string"
+        },
+        "overlap_treatment": {
+          "minLength": 1,
+          "title": "Overlap Treatment",
+          "type": "string"
+        },
+        "common_risk_grouping": {
+          "minLength": 1,
+          "title": "Common Risk Grouping",
+          "type": "string"
+        },
+        "serial_dependence_assessment": {
+          "minLength": 1,
+          "title": "Serial Dependence Assessment",
+          "type": "string"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "economic_reset_justification",
+        "cycle_boundary_treatment",
+        "overlap_treatment",
+        "common_risk_grouping",
+        "serial_dependence_assessment",
+        "reviewer"
+      ],
+      "title": "IndependenceMemo",
+      "type": "object"
+    },
+    "MonthlyCycleDefinition": {
+      "additionalProperties": false,
+      "description": "Frozen Stage 2 monthly/expiry-cycle definition.",
+      "properties": {
+        "cycle_unit": {
+          "enum": [
+            "calendar_month",
+            "expiry_cycle"
+          ],
+          "title": "Cycle Unit",
+          "type": "string"
+        },
+        "reset_rule": {
+          "minLength": 1,
+          "title": "Reset Rule",
+          "type": "string"
+        },
+        "boundary_rule": {
+          "minLength": 1,
+          "title": "Boundary Rule",
+          "type": "string"
+        },
+        "return_normalization": {
+          "minLength": 1,
+          "title": "Return Normalization",
+          "type": "string"
+        },
+        "block_length_cycles": {
+          "minimum": 1,
+          "title": "Block Length Cycles",
+          "type": "integer"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cycle_unit",
+        "reset_rule",
+        "boundary_rule",
+        "return_normalization",
+        "block_length_cycles",
+        "seed"
+      ],
+      "title": "MonthlyCycleDefinition",
+      "type": "object"
+    },
+    "MonthlyCycleRecord": {
+      "additionalProperties": false,
+      "description": "One complete portfolio-level monthly/expiry cycle.",
+      "properties": {
+        "cycle_id": {
+          "minLength": 1,
+          "title": "Cycle Id",
+          "type": "string"
+        },
+        "cycle_start_date": {
+          "title": "Cycle Start Date",
+          "type": "string"
+        },
+        "cycle_end_date": {
+          "title": "Cycle End Date",
+          "type": "string"
+        },
+        "net_return": {
+          "title": "Net Return",
+          "type": "number"
+        },
+        "net_pnl": {
+          "title": "Net Pnl",
+          "type": "number"
+        },
+        "observation_count": {
+          "minimum": 1,
+          "title": "Observation Count",
+          "type": "integer"
+        },
+        "underlyings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Underlyings",
+          "type": "array"
+        },
+        "is_complete": {
+          "const": true,
+          "default": true,
+          "title": "Is Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cycle_id",
+        "cycle_start_date",
+        "cycle_end_date",
+        "net_return",
+        "net_pnl",
+        "observation_count",
+        "underlyings"
+      ],
+      "title": "MonthlyCycleRecord",
+      "type": "object"
+    },
+    "VarianceComponents": {
+      "additionalProperties": false,
+      "properties": {
+        "iid": {
+          "exclusiveMinimum": 0,
+          "title": "Iid",
+          "type": "number"
+        },
+        "cr2_multiway": {
+          "exclusiveMinimum": 0,
+          "title": "Cr2 Multiway",
+          "type": "number"
+        },
+        "block_l": {
+          "exclusiveMinimum": 0,
+          "title": "Block L",
+          "type": "number"
+        },
+        "block_2l": {
+          "exclusiveMinimum": 0,
+          "title": "Block 2L",
+          "type": "number"
+        }
+      },
+      "required": [
+        "iid",
+        "cr2_multiway",
+        "block_l",
+        "block_2l"
+      ],
+      "title": "VarianceComponents",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_type": {
+      "const": "monthly_cycle_independence",
+      "default": "monthly_cycle_independence",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage0_standard_version": {
+      "const": "1.1",
+      "default": "1.1",
+      "title": "Stage0 Standard Version",
+      "type": "string"
+    },
+    "source_cycle_data": {
+      "$ref": "#/$defs/ArtifactReference"
+    },
+    "cycle_definition": {
+      "$ref": "#/$defs/MonthlyCycleDefinition"
+    },
+    "independence_memo": {
+      "$ref": "#/$defs/IndependenceMemo"
+    },
+    "cycles": {
+      "items": {
+        "$ref": "#/$defs/MonthlyCycleRecord"
+      },
+      "title": "Cycles",
+      "type": "array"
+    },
+    "cluster_map": {
+      "items": {
+        "$ref": "#/$defs/CycleClusterAssignment"
+      },
+      "title": "Cluster Map",
+      "type": "array"
+    },
+    "n_raw_observations": {
+      "minimum": 2,
+      "title": "N Raw Observations",
+      "type": "integer"
+    },
+    "n_complete_cycles": {
+      "minimum": 2,
+      "title": "N Complete Cycles",
+      "type": "integer"
+    },
+    "n_incomplete_excluded": {
+      "minimum": 0,
+      "title": "N Incomplete Excluded",
+      "type": "integer"
+    },
+    "excluded_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Reasons",
+      "type": "array"
+    },
+    "diagnostics": {
+      "$ref": "#/$defs/CycleDependenceDiagnostics"
+    },
+    "sample_variance": {
+      "exclusiveMinimum": 0,
+      "title": "Sample Variance",
+      "type": "number"
+    },
+    "variance_components": {
+      "$ref": "#/$defs/VarianceComponents"
+    },
+    "v_dep": {
+      "exclusiveMinimum": 0,
+      "title": "V Dep",
+      "type": "number"
+    },
+    "n_eff_cycles": {
+      "minimum": 1,
+      "title": "N Eff Cycles",
+      "type": "integer"
+    },
+    "block_length_cycles": {
+      "minimum": 1,
+      "title": "Block Length Cycles",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "bootstrap_replicates": {
+      "const": 10000,
+      "default": 10000,
+      "title": "Bootstrap Replicates",
+      "type": "integer"
+    },
+    "lcb_method": {
+      "const": "empirical_nearest_rank_5pct_v1",
+      "default": "empirical_nearest_rank_5pct_v1",
+      "title": "Lcb Method",
+      "type": "string"
+    },
+    "n_eff_cycles_lcb95": {
+      "minimum": 0,
+      "title": "N Eff Cycles Lcb95",
+      "type": "integer"
+    },
+    "bootstrap_n_eff_cycles": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Bootstrap N Eff Cycles",
+      "type": "array"
+    },
+    "count_basis_met": {
+      "title": "Count Basis Met",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "source_cycle_data",
+    "cycle_definition",
+    "independence_memo",
+    "cycles",
+    "cluster_map",
+    "n_raw_observations",
+    "n_complete_cycles",
+    "n_incomplete_excluded",
+    "excluded_reasons",
+    "diagnostics",
+    "sample_variance",
+    "variance_components",
+    "v_dep",
+    "n_eff_cycles",
+    "block_length_cycles",
+    "seed",
+    "n_eff_cycles_lcb95",
+    "bootstrap_n_eff_cycles",
+    "count_basis_met"
+  ],
+  "title": "MonthlyCycleIndependenceArtifact",
+  "type": "object"
+}

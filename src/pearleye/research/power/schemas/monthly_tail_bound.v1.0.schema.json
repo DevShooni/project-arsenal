@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "description": "D2 lineage edge to an immutable artifact.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/json",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "schema_version",
+        "uri"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "CarryTailModelSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "model_name": {
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "model_version": {
+          "minLength": 1,
+          "title": "Model Version",
+          "type": "string"
+        },
+        "calibration_artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "exceedance_count": {
+          "minimum": 0,
+          "title": "Exceedance Count",
+          "type": "integer"
+        },
+        "min_exceedances_required": {
+          "minimum": 1,
+          "title": "Min Exceedances Required",
+          "type": "integer"
+        },
+        "diagnostics_passed": {
+          "title": "Diagnostics Passed",
+          "type": "boolean"
+        },
+        "independent_tail_support": {
+          "title": "Independent Tail Support",
+          "type": "boolean"
+        },
+        "structural_cap_evidenced": {
+          "default": false,
+          "title": "Structural Cap Evidenced",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "model_name",
+        "model_version",
+        "threshold",
+        "exceedance_count",
+        "min_exceedances_required",
+        "diagnostics_passed",
+        "independent_tail_support"
+      ],
+      "title": "CarryTailModelSpec",
+      "type": "object"
+    },
+    "DefinedRiskPayoffSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "contracts_fully_identified": {
+          "title": "Contracts Fully Identified",
+          "type": "boolean"
+        },
+        "legs_bounded_and_verified": {
+          "title": "Legs Bounded And Verified",
+          "type": "boolean"
+        },
+        "execution_can_exceed_bound": {
+          "title": "Execution Can Exceed Bound",
+          "type": "boolean"
+        },
+        "contractual_max_loss": {
+          "minimum": 0.0,
+          "title": "Contractual Max Loss",
+          "type": "number"
+        },
+        "fees_and_execution_costs": {
+          "minimum": 0.0,
+          "title": "Fees And Execution Costs",
+          "type": "number"
+        },
+        "total_defined_max_loss": {
+          "minimum": 0.0,
+          "title": "Total Defined Max Loss",
+          "type": "number"
+        }
+      },
+      "required": [
+        "contracts_fully_identified",
+        "legs_bounded_and_verified",
+        "execution_can_exceed_bound",
+        "contractual_max_loss",
+        "fees_and_execution_costs",
+        "total_defined_max_loss"
+      ],
+      "title": "DefinedRiskPayoffSpec",
+      "type": "object"
+    },
+    "StressScenarioResult": {
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        },
+        "category": {
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "stressed_loss": {
+          "minimum": 0.0,
+          "title": "Stressed Loss",
+          "type": "number"
+        },
+        "within_book_budget": {
+          "title": "Within Book Budget",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "category",
+        "stressed_loss",
+        "within_book_budget"
+      ],
+      "title": "StressScenarioResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "artifact_type": {
+      "const": "monthly_tail_bound",
+      "default": "monthly_tail_bound",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage0_standard_version": {
+      "const": "1.1",
+      "default": "1.1",
+      "title": "Stage0 Standard Version",
+      "type": "string"
+    },
+    "route_type": {
+      "enum": [
+        "defined_risk_spread",
+        "carry_uncapped"
+      ],
+      "title": "Route Type",
+      "type": "string"
+    },
+    "source_cycle_independence": {
+      "$ref": "#/$defs/ArtifactReference"
+    },
+    "loss_unit": {
+      "minLength": 1,
+      "title": "Loss Unit",
+      "type": "string"
+    },
+    "net_of_all_costs": {
+      "const": true,
+      "default": true,
+      "title": "Net Of All Costs",
+      "type": "boolean"
+    },
+    "per_cycle_loss_budget": {
+      "exclusiveMinimum": 0.0,
+      "title": "Per Cycle Loss Budget",
+      "type": "number"
+    },
+    "book_risk_budget": {
+      "exclusiveMinimum": 0.0,
+      "title": "Book Risk Budget",
+      "type": "number"
+    },
+    "es_level": {
+      "const": 0.975,
+      "default": 0.975,
+      "title": "Es Level",
+      "type": "number"
+    },
+    "ucb_confidence_level": {
+      "const": 0.95,
+      "default": 0.95,
+      "title": "Ucb Confidence Level",
+      "type": "number"
+    },
+    "block_length_cycles": {
+      "minimum": 1,
+      "title": "Block Length Cycles",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "bootstrap_replicates": {
+      "const": 10000,
+      "default": 10000,
+      "title": "Bootstrap Replicates",
+      "type": "integer"
+    },
+    "es_975_estimate": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Es 975 Estimate"
+    },
+    "es_975_ucb95": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Es 975 Ucb95"
+    },
+    "defined_risk_payoff": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DefinedRiskPayoffSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "carry_tail_model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CarryTailModelSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "stress_results": {
+      "items": {
+        "$ref": "#/$defs/StressScenarioResult"
+      },
+      "title": "Stress Results",
+      "type": "array"
+    },
+    "max_stress_loss": {
+      "minimum": 0.0,
+      "title": "Max Stress Loss",
+      "type": "number"
+    },
+    "within_cycle_budget": {
+      "title": "Within Cycle Budget",
+      "type": "boolean"
+    },
+    "within_book_budget": {
+      "title": "Within Book Budget",
+      "type": "boolean"
+    },
+    "acceptance_outcome": {
+      "enum": [
+        "ACCEPTED",
+        "NOT_MET",
+        "NOT_VERIFIED"
+      ],
+      "title": "Acceptance Outcome",
+      "type": "string"
+    },
+    "accepted": {
+      "title": "Accepted",
+      "type": "boolean"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "route_type",
+    "source_cycle_independence",
+    "loss_unit",
+    "per_cycle_loss_budget",
+    "book_risk_budget",
+    "block_length_cycles",
+    "seed",
+    "stress_results",
+    "max_stress_loss",
+    "within_cycle_budget",
+    "within_book_budget",
+    "acceptance_outcome",
+    "accepted",
+    "reason",
+    "reviewer"
+  ],
+  "title": "MonthlyTailBoundArtifact",
+  "type": "object"
+}

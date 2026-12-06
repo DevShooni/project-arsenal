@@ -13,6 +13,8 @@ from pearleye.research.power.contracts import (
     D2ArtifactManifest,
     EffectiveEpisodeEstimateArtifact,
     EpisodeGroupsArtifact,
+    MonthlyCycleIndependenceArtifact,
+    MonthlyTailBoundArtifact,
     PowerBasisStatus,
     PowerStatusArtifact,
     canonical_json_bytes,
@@ -77,6 +79,8 @@ class TestPowerContracts(unittest.TestCase):
         cases = {
             "episode_groups.v1.0.schema.json": EpisodeGroupsArtifact,
             "effective_episode_estimate.v1.0.schema.json": EffectiveEpisodeEstimateArtifact,
+            "monthly_cycle_independence.v1.0.schema.json": MonthlyCycleIndependenceArtifact,
+            "monthly_tail_bound.v1.0.schema.json": MonthlyTailBoundArtifact,
             "power_status.v1.0.schema.json": PowerStatusArtifact,
             "d2_artifact_manifest.v1.0.schema.json": D2ArtifactManifest,
         }
