@@ -1,1 +1,290 @@
-{"$defs":{"ArtifactReference":{"additionalProperties":false,"description":"D2 lineage edge to an immutable artifact.","properties":{"artifact_id":{"minLength":1,"title":"Artifact Id","type":"string"},"media_type":{"const":"application/json","title":"Media Type","type":"string"},"schema_version":{"minLength":1,"title":"Schema Version","type":"string"},"sha256":{"pattern":"^[0-9a-f]{64}$","title":"Sha256","type":"string"},"uri":{"minLength":1,"title":"Uri","type":"string"}},"required":["artifact_id","sha256","media_type","schema_version","uri"],"title":"ArtifactReference","type":"object"},"PowerBasisStatus":{"enum":["MET_EFFECTIVE_EPISODES","MET_MONTHLY_CYCLES","NOT_MET","NOT_VERIFIED"],"title":"PowerBasisStatus","type":"string"}},"additionalProperties":false,"description":"Power-status record contract; this slice deliberately adds no resolver.","properties":{"artifact_type":{"const":"power_status","default":"power_status","title":"Artifact Type","type":"string"},"evidence_artifacts":{"items":{"$ref":"#/$defs/ArtifactReference"},"title":"Evidence Artifacts","type":"array"},"reason":{"default":"Power status has not been adjudicated.","title":"Reason","type":"string"},"schema_version":{"const":"1.0","default":"1.0","title":"Schema Version","type":"string"},"stage0_standard_version":{"const":"1.1","default":"1.1","title":"Stage0 Standard Version","type":"string"},"status":{"$ref":"#/$defs/PowerBasisStatus","default":"NOT_VERIFIED"}},"title":"PowerStatusArtifact","type":"object"}
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "description": "D2 lineage edge to an immutable artifact.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/json",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "schema_version",
+        "uri"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "PowerBasisStatus": {
+      "enum": [
+        "MET_EFFECTIVE_EPISODES",
+        "MET_MONTHLY_CYCLES",
+        "NOT_MET",
+        "NOT_VERIFIED"
+      ],
+      "title": "PowerBasisStatus",
+      "type": "string"
+    },
+    "SelectedRouteSummary": {
+      "additionalProperties": false,
+      "description": "Summary of the selected power route's observed and effective counts.",
+      "properties": {
+        "route": {
+          "enum": [
+            "episode",
+            "monthly"
+          ],
+          "title": "Route",
+          "type": "string"
+        },
+        "raw_count": {
+          "minimum": 0,
+          "title": "Raw Count",
+          "type": "integer"
+        },
+        "effective_count": {
+          "minimum": 0,
+          "title": "Effective Count",
+          "type": "integer"
+        },
+        "lcb95": {
+          "minimum": 0,
+          "title": "Lcb95",
+          "type": "integer"
+        },
+        "ucb95": {
+          "minimum": 0,
+          "title": "Ucb95",
+          "type": "integer"
+        },
+        "required_floor": {
+          "enum": [
+            150,
+            60
+          ],
+          "title": "Required Floor",
+          "type": "integer"
+        },
+        "tail_accepted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tail Accepted"
+        }
+      },
+      "required": [
+        "route",
+        "raw_count",
+        "effective_count",
+        "lcb95",
+        "ucb95",
+        "required_floor"
+      ],
+      "title": "SelectedRouteSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Run-linked Stage 0 power-status record contract (AG-013 \u00a75, AG-015 \u00a73).",
+  "properties": {
+    "artifact_type": {
+      "const": "power_status",
+      "default": "power_status",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage0_standard_version": {
+      "const": "1.1",
+      "default": "1.1",
+      "title": "Stage0 Standard Version",
+      "type": "string"
+    },
+    "hyp_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hyp Id"
+    },
+    "pass_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pass Id"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Attempt Id"
+    },
+    "stage": {
+      "const": 3,
+      "default": 3,
+      "title": "Stage",
+      "type": "integer"
+    },
+    "gate_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gate Version"
+    },
+    "declared_basis": {
+      "anyOf": [
+        {
+          "enum": [
+            "episode",
+            "monthly",
+            "both"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Declared Basis"
+    },
+    "route_selection_rule": {
+      "anyOf": [
+        {
+          "enum": [
+            "episode",
+            "monthly"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Route Selection Rule"
+    },
+    "status": {
+      "$ref": "#/$defs/PowerBasisStatus",
+      "default": "NOT_VERIFIED"
+    },
+    "gate_power_verified": {
+      "default": false,
+      "title": "Gate Power Verified",
+      "type": "boolean"
+    },
+    "reason": {
+      "default": "Power status has not been adjudicated.",
+      "title": "Reason",
+      "type": "string"
+    },
+    "selected_route_summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SelectedRouteSummary"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence_artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactReference"
+      },
+      "title": "Evidence Artifacts",
+      "type": "array"
+    },
+    "validator": {
+      "default": "unassigned",
+      "title": "Validator",
+      "type": "string"
+    },
+    "evaluated_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evaluated At"
+    }
+  },
+  "title": "PowerStatusArtifact",
+  "type": "object"
+}

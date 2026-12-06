@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "ArtifactReference": {
+      "additionalProperties": false,
+      "description": "D2 lineage edge to an immutable artifact.",
+      "properties": {
+        "artifact_id": {
+          "minLength": 1,
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "media_type": {
+          "const": "application/json",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "uri": {
+          "minLength": 1,
+          "title": "Uri",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "sha256",
+        "media_type",
+        "schema_version",
+        "uri"
+      ],
+      "title": "ArtifactReference",
+      "type": "object"
+    },
+    "ManifestValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "check_name": {
+          "minLength": 1,
+          "title": "Check Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_name",
+        "passed",
+        "detail"
+      ],
+      "title": "ManifestValidationResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Run-scoped Stage 3 power manifest linking inputs, outputs, parameters, and status.",
+  "properties": {
+    "artifact_type": {
+      "const": "power_manifest",
+      "default": "power_manifest",
+      "title": "Artifact Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage0_standard_version": {
+      "const": "1.1",
+      "default": "1.1",
+      "title": "Stage0 Standard Version",
+      "type": "string"
+    },
+    "hyp_id": {
+      "minLength": 1,
+      "title": "Hyp Id",
+      "type": "string"
+    },
+    "pass_id": {
+      "minLength": 1,
+      "title": "Pass Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "attempt_id": {
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "stage": {
+      "const": 3,
+      "default": 3,
+      "title": "Stage",
+      "type": "integer"
+    },
+    "gate_version": {
+      "minLength": 1,
+      "title": "Gate Version",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/ArtifactReference"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/ArtifactReference"
+      },
+      "title": "Outputs",
+      "type": "array"
+    },
+    "computation_revisions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Computation Revisions",
+      "type": "object"
+    },
+    "deterministic_parameters": {
+      "additionalProperties": true,
+      "title": "Deterministic Parameters",
+      "type": "object"
+    },
+    "validation_results": {
+      "items": {
+        "$ref": "#/$defs/ManifestValidationResult"
+      },
+      "title": "Validation Results",
+      "type": "array"
+    },
+    "status_artifact": {
+      "$ref": "#/$defs/ArtifactReference"
+    }
+  },
+  "required": [
+    "hyp_id",
+    "pass_id",
+    "run_id",
+    "attempt_id",
+    "gate_version",
+    "inputs",
+    "outputs",
+    "computation_revisions",
+    "deterministic_parameters",
+    "validation_results",
+    "status_artifact"
+  ],
+  "title": "PowerManifestArtifact",
+  "type": "object"
+}

@@ -208,15 +208,104 @@ class EffectiveEpisodeEstimateArtifact(ContractModel):
         return self
 
 
+DeclaredPowerBasis = Literal["episode", "monthly", "both"]
+
+
+class SelectedRouteSummary(ContractModel):
+    """Summary of the selected power route's observed and effective counts."""
+
+    route: Literal["episode", "monthly"]
+    raw_count: int = Field(ge=0)
+    effective_count: int = Field(ge=0)
+    lcb95: int = Field(ge=0)
+    ucb95: int = Field(ge=0)
+    required_floor: Literal[150, 60]
+    tail_accepted: Optional[bool] = None
+
+
 class PowerStatusArtifact(ContractModel):
-    """Power-status record contract; this slice deliberately adds no resolver."""
+    """Run-linked Stage 0 power-status record contract (AG-013 §5, AG-015 §3)."""
 
     artifact_type: Literal["power_status"] = "power_status"
     schema_version: Literal["1.0"] = SCHEMA_VERSION
     stage0_standard_version: Literal["1.1"] = STAGE0_STANDARD_VERSION
-    status: PowerBasisStatus = PowerBasisStatus.NOT_VERIFIED
+    hyp_id: Optional[str] = None
+    pass_id: Optional[str] = None
+    run_id: Optional[str] = None
+    attempt_id: Optional[str] = None
+    stage: Literal[3] = 3
+    gate_version: Optional[str] = None
+    declared_basis: Optional[DeclaredPowerBasis] = None
+    route_selection_rule: Optional[Literal["episode", "monthly"]] = None
+    status: PowerBasisStatus = Field(default=PowerBasisStatus.NOT_VERIFIED, strict=False)
+    gate_power_verified: bool = False
     reason: str = "Power status has not been adjudicated."
+    selected_route_summary: Optional[SelectedRouteSummary] = None
     evidence_artifacts: list[ArtifactReference] = Field(default_factory=list)
+    validator: str = "unassigned"
+    evaluated_at: Optional[str] = None
+
+    @model_validator(mode="after")
+    def coherent_power_status(self) -> "PowerStatusArtifact":
+        is_met = self.status in (
+            PowerBasisStatus.MET_EFFECTIVE_EPISODES,
+            PowerBasisStatus.MET_MONTHLY_CYCLES,
+        )
+        if self.gate_power_verified != is_met:
+            raise ValueError("gate_power_verified must be True iff status is MET_EFFECTIVE_EPISODES or MET_MONTHLY_CYCLES")
+        if is_met:
+            required_text = (
+                self.hyp_id,
+                self.pass_id,
+                self.run_id,
+                self.attempt_id,
+                self.gate_version,
+                self.evaluated_at,
+            )
+            if any(not item or not item.strip() for item in required_text):
+                raise ValueError("MET_* power status requires complete run, pass, attempt, gate, and timestamp linkage")
+            if self.declared_basis is None or self.selected_route_summary is None:
+                raise ValueError("MET_* power status requires declared_basis and selected_route_summary")
+            if not self.evidence_artifacts:
+                raise ValueError("MET_* power status requires linked evidence_artifacts")
+            if self.status == PowerBasisStatus.MET_EFFECTIVE_EPISODES:
+                if self.selected_route_summary.route != "episode" or self.selected_route_summary.lcb95 < 150:
+                    raise ValueError("MET_EFFECTIVE_EPISODES requires episode route with lcb95 >= 150")
+            if self.status == PowerBasisStatus.MET_MONTHLY_CYCLES:
+                if (
+                    self.selected_route_summary.route != "monthly"
+                    or self.selected_route_summary.raw_count < 60
+                    or self.selected_route_summary.lcb95 < 60
+                    or self.selected_route_summary.tail_accepted is not True
+                ):
+                    raise ValueError("MET_MONTHLY_CYCLES requires >= 60 cycles, lcb95 >= 60, and accepted tail bound")
+        return self
+
+
+class ManifestValidationResult(ContractModel):
+    check_name: str = Field(min_length=1)
+    passed: bool
+    detail: str = Field(min_length=1)
+
+
+class PowerManifestArtifact(ContractModel):
+    """Run-scoped Stage 3 power manifest linking inputs, outputs, parameters, and status."""
+
+    artifact_type: Literal["power_manifest"] = "power_manifest"
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    stage0_standard_version: Literal["1.1"] = STAGE0_STANDARD_VERSION
+    hyp_id: str = Field(min_length=1)
+    pass_id: str = Field(min_length=1)
+    run_id: str = Field(min_length=1)
+    attempt_id: str = Field(min_length=1)
+    stage: Literal[3] = 3
+    gate_version: str = Field(min_length=1)
+    inputs: list[ArtifactReference]
+    outputs: list[ArtifactReference]
+    computation_revisions: dict[str, str]
+    deterministic_parameters: dict[str, Any]
+    validation_results: list[ManifestValidationResult]
+    status_artifact: ArtifactReference
 
 
 class D2ArtifactManifest(ContractModel):

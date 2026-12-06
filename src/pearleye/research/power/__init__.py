@@ -7,6 +7,7 @@ from pearleye.research.power.contracts import (
     MonthlyCycleIndependenceArtifact,
     MonthlyTailBoundArtifact,
     PowerBasisStatus,
+    PowerManifestArtifact,
     PowerStatusArtifact,
     canonical_json_bytes,
     serialize_artifact,
@@ -22,6 +23,13 @@ from pearleye.research.power.monthly_cycles import (
     estimate_monthly_cycles,
     monthly_multiway_cr2_variance,
 )
+from pearleye.research.power.status import (
+    PowerVerificationResult,
+    build_power_manifest,
+    resolve_power_status,
+    validate_gate_report_invariants,
+    verify_power_evidence_chain,
+)
 from pearleye.research.power.tail_bounds import (
     bootstrap_es_ucb95,
     evaluate_monthly_tail_bound,
@@ -36,8 +44,11 @@ __all__ = [
     "MonthlyTailBoundArtifact",
     "PowerBasisStatus",
     "PowerEstimationError",
+    "PowerManifestArtifact",
     "PowerStatusArtifact",
+    "PowerVerificationResult",
     "bootstrap_es_ucb95",
+    "build_power_manifest",
     "canonical_json_bytes",
     "effective_count_from_variance_components",
     "estimate_effective_episodes",
@@ -46,6 +57,9 @@ __all__ = [
     "expected_shortfall_975",
     "monthly_multiway_cr2_variance",
     "multiway_cr2_variance",
+    "resolve_power_status",
     "serialize_artifact",
     "validate_artifact_bytes",
+    "validate_gate_report_invariants",
+    "verify_power_evidence_chain",
 ]
